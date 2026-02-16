@@ -1,0 +1,197 @@
+<div class="modal-overlay" (click)="onClose()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h2>
+        <i class="fas fa-clipboard-check"></i>
+        Détails de la demande d'audit
+      </h2>
+      <button class="btn-close" (click)="onClose()">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+
+    <div class="modal-body">
+      <!-- Informations du contact -->
+      <div class="info-section">
+        <h3>
+          <i class="fas fa-user-tie"></i>
+          Informations du demandeur
+        </h3>
+        <div class="info-grid">
+          <div class="info-item">
+            <label>
+              <i class="fas fa-user"></i>
+              Nom complet
+            </label>
+            <p>{{ audit.prenom }} {{ audit.nom }}</p>
+          </div>
+
+          <div class="info-item">
+            <label>
+              <i class="fas fa-building"></i>
+              Société
+            </label>
+            <p><strong>{{ audit.societe }}</strong></p>
+          </div>
+
+          <div class="info-item">
+            <label>
+              <i class="fas fa-envelope"></i>
+              Email
+            </label>
+            <p>
+              <a [href]="'mailto:' + audit.email">{{ audit.email }}</a>
+            </p>
+          </div>
+
+          <div class="info-item">
+            <label>
+              <i class="fas fa-phone"></i>
+              Téléphone
+            </label>
+            <p>
+              <a [href]="'tel:' + audit.telephone">{{ audit.telephone }}</a>
+            </p>
+          </div>
+
+          <div class="info-item">
+            <label>
+              <i class="fas fa-calendar"></i>
+              Date de demande
+            </label>
+            <p>{{ formatDate(audit.createdAt) }}</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Informations de l'entreprise -->
+      <div class="info-section">
+        <h3>
+          <i class="fas fa-briefcase"></i>
+          Informations de l'entreprise
+        </h3>
+        <div class="info-grid">
+          <div class="info-item">
+            <label>
+              <i class="fas fa-industry"></i>
+              Secteur d'activité
+            </label>
+            <p>
+              <span class="secteur-badge">{{ audit.secteurActivite }}</span>
+            </p>
+          </div>
+
+          <div class="info-item">
+            <label>
+              <i class="fas fa-users"></i>
+              Nombre d'employés
+            </label>
+            <p>
+              <span *ngIf="audit.nombreEmployes" class="employees-display">
+                {{ audit.nombreEmployes }} employés
+              </span>
+              <span *ngIf="!audit.nombreEmployes" class="text-muted">Non précisé</span>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Types d'assurance demandés -->
+      <div class="info-section">
+        <h3>
+          <i class="fas fa-shield-alt"></i>
+          Types d'assurance demandés
+        </h3>
+        <div class="insurance-types-grid">
+          <div class="insurance-type-card" *ngFor="let type of audit.typeAssurance">
+            <i class="fas fa-check-circle"></i>
+            <span>{{ getInsuranceTypeLabel(type) }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Message complémentaire -->
+      <div class="info-section" *ngIf="audit.messageComplementaire">
+        <h3>
+          <i class="fas fa-comment-alt"></i>
+          Message complémentaire
+        </h3>
+        <div class="message-box">
+          {{ audit.messageComplementaire }}
+        </div>
+      </div>
+
+      <!-- Gestion -->
+      <div class="info-section">
+        <h3>
+          <i class="fas fa-tasks"></i>
+          Gestion de la demande
+        </h3>
+        <div class="management-grid">
+          <div class="management-item">
+            <label>Statut</label>
+            <select 
+              [value]="audit.status" 
+              (change)="onStatusChange($any($event.target).value)"
+              class="status-select">
+              <option value="nouveau">Nouveau</option>
+              <option value="en_cours">En cours</option>
+              <option value="traite">Traité</option>
+              <option value="archive">Archivé</option>
+            </select>
+          </div>
+
+          <div class="management-item">
+            <label>Priorité</label>
+            <div class="priority-display">
+              <span [class]="'priority-badge priority-' + audit.priority">
+                {{ getPriorityLabel(audit.priority) }}
+              </span>
+            </div>
+          </div>
+
+          <div class="management-item" *ngIf="audit.assignedTo">
+            <label>
+              <i class="fas fa-user-check"></i>
+              Assigné à
+            </label>
+            <p>{{ audit.assignedTo }}</p>
+          </div>
+
+          <div class="management-item" *ngIf="audit.updatedAt">
+            <label>
+              <i class="fas fa-clock"></i>
+              Dernière mise à jour
+            </label>
+            <p>{{ formatDate(audit.updatedAt) }}</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Notes internes -->
+      <div class="info-section" *ngIf="audit.notes">
+        <h3>
+          <i class="fas fa-sticky-note"></i>
+          Notes internes
+        </h3>
+        <div class="notes-box">
+          {{ audit.notes }}
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn-danger" (click)="onDelete()">
+        <i class="fas fa-trash"></i>
+        Supprimer
+      </button>
+      <button class="btn-action">
+        <i class="fas fa-file-pdf"></i>
+        Générer devis
+      </button>
+      <button class="btn-secondary" (click)="onClose()">
+        Fermer
+      </button>
+    </div>
+  </div>
+</div>

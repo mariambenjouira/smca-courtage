@@ -1,0 +1,27 @@
+<section class="services-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Nos Services Principaux</h2>
+      <p>Des solutions d'assurance adaptées à tous vos besoins</p>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card" *ngFor="let service of services" (click)="navigateToService(service.route)">
+        <div class="service-icon">
+          <i [class]="service.icon"></i>
+        </div>
+        <h3>{{ service.title }}</h3>
+        <p>{{ service.description }}</p>
+        <a [routerLink]="service.route" class="service-link">
+          En savoir plus <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+
+    <div class="services-cta">
+      <button class="btn btn-primary" (click)="viewAllServices()">
+        Découvrir nos solutions
+      </button>
+    </div>
+  </div>
+</section>

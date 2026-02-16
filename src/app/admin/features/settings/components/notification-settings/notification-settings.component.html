@@ -1,0 +1,146 @@
+<div class="settings-section">
+  <div class="section-header">
+    <h2>Notifications</h2>
+    <p>Gérez vos préférences de notifications</p>
+  </div>
+
+  <!-- Success Message -->
+  <div *ngIf="successMessage" class="alert alert-success">
+    <i class="fas fa-check-circle"></i>
+    {{ successMessage }}
+  </div>
+
+  <form [formGroup]="notificationsForm" (ngSubmit)="onSubmit()">
+    <!-- Notification Channels -->
+    <div class="form-section">
+      <h3>
+        <i class="fas fa-envelope"></i>
+        Canaux de notification
+      </h3>
+      <p class="section-description">Choisissez comment vous souhaitez recevoir les notifications</p>
+
+      <div class="toggle-option">
+        <div class="option-info">
+          <h4>Notifications par email</h4>
+          <p>Recevez des notifications par email à votre adresse</p>
+        </div>
+        <div class="option-actions">
+          <label class="switch">
+            <input type="checkbox" formControlName="email">
+            <span class="slider"></span>
+          </label>
+          <button 
+            type="button" 
+            class="btn-test" 
+            (click)="testNotification('email')"
+            [disabled]="!notificationsForm.get('email')?.value">
+            <i class="fas fa-paper-plane"></i>
+            Tester
+          </button>
+        </div>
+      </div>
+
+      <div class="toggle-option">
+        <div class="option-info">
+          <h4>Notifications navigateur</h4>
+          <p>Recevez des notifications push dans votre navigateur</p>
+        </div>
+        <div class="option-actions">
+          <label class="switch">
+            <input type="checkbox" formControlName="browser">
+            <span class="slider"></span>
+          </label>
+          <button 
+            type="button" 
+            class="btn-test" 
+            (click)="testNotification('browser')"
+            [disabled]="!notificationsForm.get('browser')?.value">
+            <i class="fas fa-bell"></i>
+            Tester
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Event Notifications -->
+    <div class="form-section">
+      <h3>
+        <i class="fas fa-list-check"></i>
+        Types d'événements
+      </h3>
+      <p class="section-description">Sélectionnez les événements pour lesquels vous souhaitez être notifié</p>
+
+      <div class="notification-events">
+        <div class="event-item">
+          <label class="checkbox-label">
+            <input type="checkbox" formControlName="newContact">
+            <span class="checkbox-custom"></span>
+            <div class="event-info">
+              <h4>Nouveau message de contact</h4>
+              <p>Recevez une notification quand un nouveau contact est reçu</p>
+            </div>
+          </label>
+          <span class="event-badge important">Important</span>
+        </div>
+
+        <div class="event-item">
+          <label class="checkbox-label">
+            <input type="checkbox" formControlName="newAudit">
+            <span class="checkbox-custom"></span>
+            <div class="event-info">
+              <h4>Nouvelle demande d'audit</h4>
+              <p>Recevez une notification quand une demande d'audit est soumise</p>
+            </div>
+          </label>
+          <span class="event-badge important">Important</span>
+        </div>
+
+        <div class="event-item">
+          <label class="checkbox-label">
+            <input type="checkbox" formControlName="statusChange">
+            <span class="checkbox-custom"></span>
+            <div class="event-info">
+              <h4>Changement de statut</h4>
+              <p>Recevez une notification quand le statut d'un élément change</p>
+            </div>
+          </label>
+          <span class="event-badge normal">Normal</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Notification Schedule -->
+    <div class="form-section">
+      <h3>
+        <i class="fas fa-clock"></i>
+        Horaires de notification
+      </h3>
+      <p class="section-description">Définissez quand vous souhaitez recevoir des notifications</p>
+
+      <div class="info-box">
+        <i class="fas fa-info-circle"></i>
+        <div>
+          <strong>Fonctionnalité à venir</strong>
+          <p>Vous pourrez bientôt définir des plages horaires pour recevoir vos notifications.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="form-actions">
+      <button type="button" class="btn-secondary" (click)="loadSettings()">
+        Réinitialiser
+      </button>
+      <button type="submit" class="btn-primary" [disabled]="isSubmitting">
+        <span *ngIf="!isSubmitting">
+          <i class="fas fa-save"></i>
+          Enregistrer les modifications
+        </span>
+        <span *ngIf="isSubmitting">
+          <i class="fas fa-spinner fa-spin"></i>
+          Enregistrement...
+        </span>
+      </button>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,174 @@
+/* ============================================
+   THEMES
+   ============================================ */
+
+/* Light Theme (default) */
+body,
+body.theme-light {
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8f9fa;
+  --bg-tertiary: #f5f7fa;
+  --text-primary: #1a1a1a;
+  --text-secondary: #666666;
+  --text-tertiary: #999999;
+  --border-color: #e0e0e0;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 5px 15px rgba(0, 0, 0, 0.12);
+  --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Dark Theme */
+body.theme-dark {
+  --bg-primary: #1a1a2e;
+  --bg-secondary: #16213e;
+  --bg-tertiary: #0f3460;
+  --text-primary: #e0e0e0;
+  --text-secondary: #b0b0b0;
+  --text-tertiary: #808080;
+  --border-color: #2d3748;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 5px 15px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.5);
+}
+
+body.theme-dark {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
+body.theme-dark .admin-header,
+body.theme-dark .admin-sidebar,
+body.theme-dark .settings-sidebar,
+body.theme-dark .settings-content,
+body.theme-dark .card,
+body.theme-dark .stat-card,
+body.theme-dark .partner-card,
+body.theme-dark .modal-content {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  border-color: var(--border-color);
+}
+
+body.theme-dark .admin-sidebar {
+  background: #16213e;
+}
+
+body.theme-dark input,
+body.theme-dark select,
+body.theme-dark textarea {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  border-color: var(--border-color);
+}
+
+body.theme-dark input::placeholder,
+body.theme-dark textarea::placeholder {
+  color: var(--text-tertiary);
+}
+
+body.theme-dark .form-section,
+body.theme-dark .toggle-option,
+body.theme-dark .event-item {
+  background: var(--bg-secondary);
+  border-color: var(--border-color);
+}
+
+body.theme-dark h1,
+body.theme-dark h2,
+body.theme-dark h3,
+body.theme-dark h4,
+body.theme-dark h5,
+body.theme-dark h6 {
+  color: var(--text-primary);
+}
+
+body.theme-dark p,
+body.theme-dark span,
+body.theme-dark label {
+  color: var(--text-secondary);
+}
+
+/* ============================================
+   COMPACT MODE
+   ============================================ */
+
+body.compact-mode {
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+}
+
+body.compact-mode .admin-content {
+  padding: 1rem;
+}
+
+body.compact-mode .card,
+body.compact-mode .stat-card,
+body.compact-mode .partner-card {
+  padding: 1rem;
+}
+
+body.compact-mode .settings-content {
+  padding: 1.5rem;
+}
+
+body.compact-mode .form-section {
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.5rem;
+}
+
+body.compact-mode .nav-item,
+body.compact-mode .toggle-option,
+body.compact-mode .event-item {
+  padding: 0.75rem 1rem;
+}
+
+body.compact-mode h1 {
+  font-size: 1.5rem;
+}
+
+body.compact-mode h2 {
+  font-size: 1.25rem;
+}
+
+body.compact-mode h3 {
+  font-size: 1.125rem;
+}
+
+/* ============================================
+   RTL SUPPORT (pour l'arabe)
+   ============================================ */
+
+html[dir="rtl"] {
+  direction: rtl;
+}
+
+html[dir="rtl"] .admin-main {
+  margin-left: 0;
+  margin-right: 250px;
+}
+
+html[dir="rtl"] .admin-sidebar {
+  left: auto;
+  right: 0;
+}
+
+html[dir="rtl"] .settings-layout {
+  grid-template-columns: 1fr 280px;
+}
+
+html[dir="rtl"] .nav-item i.fa-chevron-right {
+  transform: rotate(180deg);
+}
+
+html[dir="rtl"] .user-button i.fa-chevron-down {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+@media (max-width: 992px) {
+  html[dir="rtl"] .admin-main {
+    margin-right: 0;
+  }
+}

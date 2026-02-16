@@ -1,0 +1,45 @@
+<section class="transport-section" id="transport">
+  <div class="container">
+    <div class="section-intro">
+      <div class="icon-badge">
+        <i class="fas fa-shipping-fast"></i>
+      </div>
+      <h2>Assurance Transport</h2>
+      <p class="subtitle">Protection de vos marchandises et moyens de transport</p>
+    </div>
+
+    <div class="transport-grid">
+      <div class="transport-card" *ngFor="let type of transportTypes">
+        <div class="card-header">
+          <div class="header-icon">
+            <i [class]="type.icon"></i>
+          </div>
+          <h3>{{ type.title }}</h3>
+        </div>
+        <p class="card-description">{{ type.description }}</p>
+        <div class="coverages-list">
+          <h4>Garanties :</h4>
+          <ul>
+            <li *ngFor="let coverage of type.coverages">
+              <i class="fas fa-check-circle"></i>
+              {{ coverage }}
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="additional-info">
+      <div class="info-card">
+        <i class="fas fa-globe-americas"></i>
+        <h4>Couverture Internationale</h4>
+        <p>Nous assurons vos marchandises dans le monde entier selon les conditions ICC (Institute Cargo Clauses)</p>
+      </div>
+      <div class="info-card">
+        <i class="fas fa-file-contract"></i>
+        <h4>Polices Adaptées</h4>
+        <p>Contrats au voyage ou à l'alimentation selon vos besoins</p>
+      </div>
+    </div>
+  </div>
+</section>

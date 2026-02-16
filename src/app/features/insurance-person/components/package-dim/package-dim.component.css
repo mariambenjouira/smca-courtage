@@ -1,0 +1,224 @@
+.package-dim-section {
+  padding: 5rem 0;
+  background: #ffffff;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.section-intro {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.icon-badge {
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, #003d82, #0051a8);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.5rem;
+  font-size: 2rem;
+  color: #ffffff;
+}
+
+.section-intro h2 {
+  font-size: 2.5rem;
+  color: #003d82;
+  margin-bottom: 0.5rem;
+}
+
+.subtitle {
+  font-size: 1.125rem;
+  color: #666;
+  margin-bottom: 1rem;
+}
+
+.description {
+  font-size: 1rem;
+  color: #666;
+  max-width: 800px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* Grille des garanties */
+.guarantees-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+.guarantee-card {
+  background: #f8f9fa;
+  border-radius: 10px;
+  padding: 2rem;
+  transition: all 0.3s ease;
+}
+
+.guarantee-card:hover {
+  background: #ffffff;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  transform: translateY(-5px);
+}
+
+.card-header {
+  margin-bottom: 1.5rem;
+}
+
+.header-icon {
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, #003d82, #0051a8);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+  color: #ffffff;
+}
+
+.card-header h3 {
+  font-size: 1.25rem;
+  color: #333;
+  margin: 0;
+}
+
+.guarantee-desc {
+  color: #666;
+  margin-bottom: 1.5rem;
+  line-height: 1.6;
+}
+
+.guarantee-details h4 {
+  font-size: 1rem;
+  color: #003d82;
+  margin-bottom: 1rem;
+}
+
+.guarantee-details ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.guarantee-details ul li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+  color: #666;
+  font-size: 0.95rem;
+}
+
+.guarantee-details ul li i {
+  color: #28a745;
+  margin-top: 0.25rem;
+  flex-shrink: 0;
+}
+
+/* Types de contrats */
+.contract-types {
+  margin-top: 3rem;
+}
+
+.contract-types h3 {
+  font-size: 1.75rem;
+  color: #003d82;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.types-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+.type-card {
+  background: #f0f7ff;
+  padding: 2rem;
+  border-radius: 10px;
+  border-left: 4px solid #003d82;
+}
+
+.type-card h4 {
+  font-size: 1.25rem;
+  color: #003d82;
+  margin-bottom: 0.75rem;
+}
+
+.type-card p {
+  color: #666;
+  margin-bottom: 1.5rem;
+  line-height: 1.6;
+}
+
+.type-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.type-card ul li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+  color: #666;
+  font-size: 0.95rem;
+}
+
+.type-card ul li i {
+  color: #ffc107;
+  margin-top: 0.25rem;
+  flex-shrink: 0;
+}
+
+/* Info box */
+.info-box {
+  background: #e3f2fd;
+  border-left: 4px solid #003d82;
+  padding: 1.5rem;
+  border-radius: 8px;
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.info-box i {
+  color: #003d82;
+  font-size: 1.5rem;
+  flex-shrink: 0;
+  margin-top: 0.25rem;
+}
+
+.info-box p {
+  margin: 0;
+  color: #333;
+  line-height: 1.6;
+}
+
+@media (max-width: 992px) {
+  .types-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section-intro h2 {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .guarantees-grid {
+    grid-template-columns: 1fr;
+  }
+}

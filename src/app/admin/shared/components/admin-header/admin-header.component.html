@@ -1,0 +1,51 @@
+<header class="admin-header">
+  <div class="header-content">
+    <div class="header-left">
+      <button class="menu-toggle" id="menuToggle">
+        <i class="fas fa-bars"></i>
+      </button>
+      <div class="logo">
+        <img src="assets/images/logo/smca-logo.png" alt="SMCA">
+        <span>SMCA Admin</span>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <!-- Notifications -->
+      <button class="icon-button" title="Notifications">
+        <i class="fas fa-bell"></i>
+        <span class="badge">3</span>
+      </button>
+
+      <!-- User Menu -->
+      <div class="user-menu" [class.active]="showUserMenu">
+        <button class="user-button" (click)="toggleUserMenu()">
+          <div class="user-avatar">
+            <i class="fas fa-user"></i>
+          </div>
+          <div class="user-info">
+            <span class="user-name">{{ currentUser?.name }}</span>
+            <span class="user-role">{{ currentUser?.role }}</span>
+          </div>
+          <i class="fas fa-chevron-down"></i>
+        </button>
+
+        <div class="dropdown-menu" *ngIf="showUserMenu">
+          <a (click)="navigateToSettings()" class="dropdown-item">
+            <i class="fas fa-cog"></i>
+            Paramètres
+          </a>
+          <a routerLink="/" class="dropdown-item">
+            <i class="fas fa-globe"></i>
+            Voir le site
+          </a>
+          <div class="dropdown-divider"></div>
+          <a (click)="logout()" class="dropdown-item danger">
+            <i class="fas fa-sign-out-alt"></i>
+            Déconnexion
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,47 @@
+<section class="audit-process-section">
+  <div class="container">
+    <div class="section-intro">
+      <h2>Notre démarche d'audit</h2>
+      <p>Un processus en 6 étapes pour une protection optimale</p>
+    </div>
+
+    <div class="process-timeline">
+      <div class="process-step" *ngFor="let step of processSteps; let i = index">
+        <div class="step-number">{{ step.number }}</div>
+        <div class="step-content">
+          <div class="step-icon">
+            <i [class]="step.icon"></i>
+          </div>
+          <h3>{{ step.title }}</h3>
+          <p class="step-description">{{ step.description }}</p>
+          <ul class="step-details">
+            <li *ngFor="let detail of step.details">
+              <i class="fas fa-check"></i>
+              {{ detail }}
+            </li>
+          </ul>
+        </div>
+        <div class="step-connector" *ngIf="i < processSteps.length - 1"></div>
+      </div>
+    </div>
+
+    <div class="benefits-section">
+      <h3>Les bénéfices d'un audit SMCA</h3>
+      <div class="benefits-grid">
+        <div class="benefit-card" *ngFor="let benefit of benefits">
+          <div class="benefit-icon">
+            <i [class]="benefit.icon"></i>
+          </div>
+          <h4>{{ benefit.title }}</h4>
+          <p>{{ benefit.description }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta-box">
+      <i class="fas fa-gift"></i>
+      <h3>Audit gratuit et sans engagement</h3>
+      <p>Profitez de notre expertise pour optimiser votre protection</p>
+    </div>
+  </div>
+</section>

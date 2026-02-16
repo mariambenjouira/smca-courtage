@@ -1,0 +1,40 @@
+<section class="multirisques-section" id="multirisques">
+  <div class="container">
+    <div class="section-intro">
+      <div class="icon-badge">
+        <i class="fas fa-building"></i>
+      </div>
+      <h2>Assurance Multirisques</h2>
+      <p class="subtitle">Une protection globale pour votre entreprise et vos biens</p>
+    </div>
+
+    <div class="risks-grid">
+      <div class="risk-card" *ngFor="let risk of risks">
+        <div class="risk-header">
+          <div class="risk-icon">
+            <i [class]="risk.icon"></i>
+          </div>
+          <h3>{{ risk.title }}</h3>
+        </div>
+        <p class="risk-description">{{ risk.description }}</p>
+        <div class="risk-details">
+          <h4>Garanties incluses :</h4>
+          <ul>
+            <li *ngFor="let detail of risk.details">
+              <i class="fas fa-check"></i>
+              {{ detail }}
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-box">
+      <i class="fas fa-info-circle"></i>
+      <p>
+        <strong>Protection sur mesure :</strong> Nos contrats multirisques sont modulables 
+        et s'adaptent à votre secteur d'activité et à vos besoins spécifiques.
+      </p>
+    </div>
+  </div>
+</section>

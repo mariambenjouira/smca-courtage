@@ -1,0 +1,50 @@
+<section class="construction-section" id="construction">
+  <div class="container">
+    <div class="section-intro">
+      <div class="icon-badge">
+        <i class="fas fa-hard-hat"></i>
+      </div>
+      <h2>{{ coverageDetails.title }}</h2>
+      <p class="subtitle">{{ coverageDetails.subtitle }}</p>
+      <p class="description">{{ coverageDetails.description }}</p>
+    </div>
+
+    <div class="main-coverages">
+      <div class="coverage-block" *ngFor="let coverage of coverageDetails.mainCoverages">
+        <h3>
+          <i class="fas fa-shield-alt"></i>
+          {{ coverage.title }}
+        </h3>
+        <ul>
+          <li *ngFor="let item of coverage.items">
+            <i class="fas fa-check-circle"></i>
+            {{ item }}
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="risks-covered">
+      <h3>Risques couverts</h3>
+      <div class="risks-grid">
+        <div class="risk-item" *ngFor="let risk of coverageDetails.risks">
+          <i class="fas fa-check"></i>
+          <span>{{ risk }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="benefits-section">
+      <h3>Avantages</h3>
+      <div class="benefits-grid">
+        <div class="benefit-card" *ngFor="let benefit of coverageDetails.benefits">
+          <div class="benefit-icon">
+            <i [class]="benefit.icon"></i>
+          </div>
+          <h4>{{ benefit.title }}</h4>
+          <p>{{ benefit.description }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

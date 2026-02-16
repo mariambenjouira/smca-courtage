@@ -1,0 +1,16 @@
+<section class="our-role-section">
+  <div class="container">
+    <h2>Notre Rôle</h2>
+    <p class="section-intro">Un accompagnement complet à chaque étape</p>
+
+    <div class="roles-grid">
+      <div class="role-card" *ngFor="let role of roles">
+        <div class="role-icon">
+          <i [class]="role.icon"></i>
+        </div>
+        <h3>{{ role.title }}</h3>
+        <p>{{ role.description }}</p>
+      </div>
+    </div>
+  </div>
+</section>

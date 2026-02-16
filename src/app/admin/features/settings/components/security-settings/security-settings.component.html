@@ -1,0 +1,217 @@
+<div class="settings-section">
+  <div class="section-header">
+    <h2>Sécurité</h2>
+    <p>Gérez la sécurité de votre compte</p>
+  </div>
+
+  <!-- Messages -->
+  <div *ngIf="successMessage" class="alert alert-success">
+    <i class="fas fa-check-circle"></i>
+    {{ successMessage }}
+  </div>
+
+  <div *ngIf="errorMessage" class="alert alert-error">
+    <i class="fas fa-exclamation-circle"></i>
+    {{ errorMessage }}
+  </div>
+
+  <!-- Change Password -->
+  <div class="form-section">
+    <h3>
+      <i class="fas fa-key"></i>
+      Changer le mot de passe
+    </h3>
+    
+    <form [formGroup]="passwordForm" (ngSubmit)="onSubmitPassword()">
+      <div class="form-group">
+        <label for="currentPassword">
+          Mot de passe actuel
+          <span class="required">*</span>
+        </label>
+        <div class="password-input-wrapper">
+          <input 
+            [type]="showCurrentPassword ? 'text' : 'password'"
+            id="currentPassword" 
+            formControlName="currentPassword"
+            [class.error]="hasError('currentPassword')"
+            placeholder="Entrez votre mot de passe actuel">
+          <button 
+            type="button" 
+            class="toggle-password"
+            (click)="togglePasswordVisibility('current')">
+            <i [class]="showCurrentPassword ? 'fas fa-eye-slash' : 'fas fa-eye'"></i>
+          </button>
+        </div>
+        <span class="error-message" *ngIf="hasError('currentPassword')">
+          {{ getErrorMessage('currentPassword') }}
+        </span>
+      </div>
+
+      <div class="form-group">
+        <label for="newPassword">
+          Nouveau mot de passe
+          <span class="required">*</span>
+        </label>
+        <div class="password-input-wrapper">
+          <input 
+            [type]="showNewPassword ? 'text' : 'password'"
+            id="newPassword" 
+            formControlName="newPassword"
+            [class.error]="hasError('newPassword')"
+            placeholder="Entrez un nouveau mot de passe">
+          <button 
+            type="button" 
+            class="toggle-password"
+            (click)="togglePasswordVisibility('new')">
+            <i [class]="showNewPassword ? 'fas fa-eye-slash' : 'fas fa-eye'"></i>
+          </button>
+        </div>
+        
+        <!-- Password Strength Indicator -->
+        <div class="password-strength" *ngIf="passwordForm.get('newPassword')?.value">
+          <div class="strength-bar">
+            <div 
+              class="strength-fill" 
+              [style.width]="getPasswordStrength().width"
+              [style.background]="getPasswordStrength().color">
+            </div>
+          </div>
+          <span [style.color]="getPasswordStrength().color">
+            {{ getPasswordStrength().level }}
+          </span>
+        </div>
+
+        <span class="error-message" *ngIf="hasError('newPassword')">
+          {{ getErrorMessage('newPassword') }}
+        </span>
+        <span class="helper-text">
+          Minimum 8 caractères avec majuscule, minuscule, chiffre et caractère spécial
+        </span>
+      </div>
+
+      <div class="form-group">
+        <label for="confirmPassword">
+          Confirmer le mot de passe
+          <span class="required">*</span>
+        </label>
+        <div class="password-input-wrapper">
+          <input 
+            [type]="showConfirmPassword ? 'text' : 'password'"
+            id="confirmPassword" 
+            formControlName="confirmPassword"
+            [class.error]="hasError('confirmPassword') || passwordForm.errors?.['passwordMismatch']"
+            placeholder="Confirmez le nouveau mot de passe">
+          <button 
+            type="button" 
+            class="toggle-password"
+            (click)="togglePasswordVisibility('confirm')">
+            <i [class]="showConfirmPassword ? 'fas fa-eye-slash' : 'fas fa-eye'"></i>
+          </button>
+        </div>
+        <span class="error-message" *ngIf="passwordForm.errors?.['passwordMismatch'] && passwordForm.get('confirmPassword')?.touched">
+          Les mots de passe ne correspondent pas
+        </span>
+      </div>
+
+      <button type="submit" class="btn-primary" [disabled]="isSubmitting || passwordForm.invalid">
+        <span *ngIf="!isSubmitting">
+          <i class="fas fa-save"></i>
+          Changer le mot de passe
+        </span>
+        <span *ngIf="isSubmitting">
+          <i class="fas fa-spinner fa-spin"></i>
+          Modification...
+        </span>
+      </button>
+    </form>
+  </div>
+
+  <!-- Two-Factor Authentication -->
+  <div class="form-section">
+    <h3>
+      <i class="fas fa-shield-alt"></i>
+      Authentification à deux facteurs
+    </h3>
+    
+    <div class="two-factor-card">
+      <div class="two-factor-info">
+        <h4>Protection supplémentaire</h4>
+        <p>Ajoutez une couche de sécurité supplémentaire en activant l'authentification à deux facteurs.</p>
+      </div>
+      <div class="two-factor-toggle">
+        <label class="switch">
+          <input type="checkbox" [checked]="twoFactorEnabled" (change)="toggleTwoFactor()">
+          <span class="slider"></span>
+        </label>
+        <span class="status" [class.active]="twoFactorEnabled">
+          {{ twoFactorEnabled ? 'Activé' : 'Désactivé' }}
+        </span>
+      </div>
+    </div>
+
+    <div *ngIf="twoFactorEnabled" class="two-factor-setup">
+      <div class="qr-code-placeholder">
+        <i class="fas fa-qrcode"></i>
+        <p>Scannez ce code QR avec votre application d'authentification</p>
+      </div>
+      <div class="backup-codes">
+        <h5>Codes de récupération</h5>
+        <p>Conservez ces codes en lieu sûr pour récupérer l'accès à votre compte.</p>
+        <button class="btn-secondary">
+          <i class="fas fa-download"></i>
+          Télécharger les codes
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Active Sessions -->
+  <div class="form-section">
+    <h3>
+      <i class="fas fa-desktop"></i>
+      Sessions actives
+      <span class="badge">{{ sessionsActive }}</span>
+    </h3>
+    <p class="section-description">Gérez les appareils connectés à votre compte</p>
+
+    <div class="sessions-list">
+      <div class="session-card" *ngFor="let session of activeSessions; let i = index" [class.current]="session.current">
+        <div class="session-icon">
+          <i class="fas fa-laptop"></i>
+        </div>
+        <div class="session-info">
+          <h4>
+            {{ session.device }}
+            <span class="current-badge" *ngIf="session.current">Session actuelle</span>
+          </h4>
+          <div class="session-meta">
+            <span>
+              <i class="fas fa-map-marker-alt"></i>
+              {{ session.location }}
+            </span>
+            <span>
+              <i class="fas fa-network-wired"></i>
+              {{ session.ip }}
+            </span>
+            <span>
+              <i class="fas fa-clock"></i>
+              {{ getTimeAgo(session.lastActive) }}
+            </span>
+          </div>
+        </div>
+        <button 
+          class="btn-revoke" 
+          *ngIf="!session.current"
+          (click)="revokeSession(i)">
+          <i class="fas fa-times"></i>
+          Révoquer
+        </button>
+      </div>
+    </div>
+
+    <button class="btn-danger-outline" (click)="revokeAllSessions()" *ngIf="activeSessions.length > 1">
+      <i class="fas fa-sign-out-alt"></i>
+      Déconnecter toutes les autres sessions
+    </button>
+  </div>
+</div>

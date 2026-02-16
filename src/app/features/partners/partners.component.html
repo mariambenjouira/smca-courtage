@@ -1,0 +1,100 @@
+<div class="partners-page">
+  <app-breadcrumb></app-breadcrumb>
+  
+  <section class="page-header">
+    <div class="container">
+      <h1>Nos Partenaires</h1>
+      <p>Un réseau de compagnies d'assurances de premier plan</p>
+    </div>
+  </section>
+
+  <section class="intro-section">
+    <div class="container">
+      <div class="intro-content">
+        <h2>Un réseau solide à votre service</h2>
+        <p class="lead">
+          Depuis son agrément, SMCA collabore avec les principales compagnies d'assurances 
+          de dommages et de personnes en Tunisie, y compris une compagnie spécialisée en 
+          assurance TAKAFUL.
+        </p>
+        <p>
+          Ce partenariat diversifié nous permet de vous proposer les solutions les plus 
+          adaptées à vos besoins spécifiques, aux meilleures conditions du marché.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="statistics-section">
+    <div class="container">
+      <div class="statistics-grid">
+        <div class="stat-card" *ngFor="let stat of statistics">
+          <div class="stat-icon">
+            <i [class]="stat.icon"></i>
+          </div>
+          <div class="stat-number">{{ stat.number }}</div>
+          <div class="stat-label">{{ stat.label }}</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="partners-section">
+    <div class="container">
+      <h2>Nos compagnies partenaires</h2>
+      <p class="section-subtitle">
+        Des acteurs majeurs du marché de l'assurance en Tunisie
+      </p>
+
+      <div class="partners-grid">
+        <div class="partner-card" *ngFor="let partner of partners">
+          <div class="partner-logo">
+            <img [src]="partner.logo" [alt]="partner.name" 
+                 onerror="this.src='assets/images/partners/placeholder.png'">
+          </div>
+          <div class="partner-info">
+            <h3>{{ partner.name }}</h3>
+            <p class="partner-type">{{ partner.type }}</p>
+            <p class="partner-description">{{ partner.description }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="advantages-section">
+    <div class="container">
+      <h2>Les avantages de notre réseau</h2>
+      <p class="section-subtitle">
+        Pourquoi travailler avec un courtier multi-partenaires
+      </p>
+
+      <div class="advantages-grid">
+        <div class="advantage-card" *ngFor="let advantage of advantages">
+          <div class="advantage-icon">
+            <i [class]="advantage.icon"></i>
+          </div>
+          <h3>{{ advantage.title }}</h3>
+          <p>{{ advantage.description }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-content">
+        <h2>Profitez de notre réseau</h2>
+        <p>Bénéficiez des meilleures offres du marché grâce à notre expertise et notre réseau</p>
+        <div class="cta-buttons">
+          <a routerLink="/contact" class="btn btn-primary">
+            Demander un devis
+          </a>
+          <a routerLink="/audit-conseil" class="btn btn-secondary">
+            Faire un audit gratuit
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

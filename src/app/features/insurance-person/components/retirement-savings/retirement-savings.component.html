@@ -1,0 +1,64 @@
+<section class="retirement-savings-section" id="retirement-savings">
+  <div class="container">
+    <div class="section-intro">
+      <div class="icon-badge">
+        <i class="fas fa-piggy-bank"></i>
+      </div>
+      <h2>{{ savingsDetails.title }}</h2>
+      <p class="subtitle">{{ savingsDetails.subtitle }}</p>
+      <p class="description">{{ savingsDetails.description }}</p>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card" *ngFor="let feature of savingsDetails.features">
+        <div class="card-header">
+          <div class="header-icon">
+            <i [class]="feature.icon"></i>
+          </div>
+          <h3>{{ feature.title }}</h3>
+        </div>
+        <p class="feature-desc">{{ feature.description }}</p>
+        <ul class="details-list">
+          <li *ngFor="let detail of feature.details">
+            <i class="fas fa-check-circle"></i>
+            {{ detail }}
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="advantages-section">
+      <h3>Vos avantages</h3>
+      <div class="advantages-grid">
+        <div class="advantage-card" *ngFor="let advantage of savingsDetails.advantages">
+          <div class="advantage-icon">
+            <i [class]="advantage.icon"></i>
+          </div>
+          <h4>{{ advantage.title }}</h4>
+          <p>{{ advantage.description }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="why-start-section">
+      <h3>Pourquoi commencer maintenant ?</h3>
+      <div class="reasons-list">
+        <div class="reason-item" *ngFor="let reason of savingsDetails.whyStart">
+          <i class="fas fa-arrow-circle-right"></i>
+          <span>{{ reason }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="simulation-box">
+      <div class="simulation-content">
+        <i class="fas fa-calculator"></i>
+        <h3>Simulez votre épargne retraite</h3>
+        <p>Découvrez combien vous pourriez accumuler pour votre retraite</p>
+        <a routerLink="/contact" class="btn btn-primary">
+          Demander une simulation gratuite
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

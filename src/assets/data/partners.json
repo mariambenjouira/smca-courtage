@@ -1,0 +1,68 @@
+{
+  "partners": [
+    {
+      "id": "star",
+      "name": "STAR Assurances",
+      "type": "Assurances Dommages",
+      "logo": "assets/images/partners/star.png",
+      "description": "Leader en assurance automobile et multirisques",
+      "website": "https://www.star.com.tn"
+    },
+    {
+      "id": "comar",
+      "name": "COMAR Assurances",
+      "type": "Assurances Dommages & Personnes",
+      "logo": "assets/images/partners/comar.png",
+      "description": "Expertise en assurance transport et crédit",
+      "website": "https://www.comar.com.tn"
+    },
+    {
+      "id": "gat",
+      "name": "GAT Assurances",
+      "type": "Assurances Dommages",
+      "logo": "assets/images/partners/gat.png",
+      "description": "Spécialiste en assurance entreprise",
+      "website": "https://www.gat.com.tn"
+    },
+    {
+      "id": "maghrebia",
+      "name": "MAGHREBIA",
+      "type": "Assurances Vie & Capitalisation",
+      "logo": "assets/images/partners/maghrebia.png",
+      "description": "Solutions d'épargne et prévoyance",
+      "website": "https://www.maghrebia.com.tn"
+    },
+    {
+      "id": "lloyd",
+      "name": "LLOYD Tunisien",
+      "type": "Assurances Dommages",
+      "logo": "assets/images/partners/lloyd.png",
+      "description": "Couverture tous risques chantier",
+      "website": "https://www.lloyd.com.tn"
+    },
+    {
+      "id": "salim",
+      "name": "Assurances SALIM",
+      "type": "Assurances Takaful",
+      "logo": "assets/images/partners/salim.png",
+      "description": "Assurance islamique conforme à la Charia",
+      "website": "https://www.salim.com.tn"
+    },
+    {
+      "id": "carte",
+      "name": "CARTE Assurances",
+      "type": "Assurances Vie",
+      "logo": "assets/images/partners/carte.png",
+      "description": "Prévoyance et santé",
+      "website": "https://www.carte.com.tn"
+    },
+    {
+      "id": "ctama",
+      "name": "CTAMA",
+      "type": "Assurances Dommages",
+      "logo": "assets/images/partners/ctama.png",
+      "description": "Assurance agricole et multirisques",
+      "website": "https://www.ctama.com.tn"
+    }
+  ]
+}

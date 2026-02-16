@@ -1,0 +1,73 @@
+<section class="travel-insurance-section" id="travel-insurance">
+  <div class="container">
+    <div class="section-intro">
+      <div class="icon-badge">
+        <i class="fas fa-plane-departure"></i>
+      </div>
+      <h2>{{ insuranceDetails.title }}</h2>
+      <p class="subtitle">{{ insuranceDetails.subtitle }}</p>
+      <p class="description">{{ insuranceDetails.description }}</p>
+    </div>
+
+    <div class="assistance-types-grid">
+      <div class="assistance-card" *ngFor="let assistance of insuranceDetails.assistanceTypes">
+        <div class="card-header">
+          <div class="header-icon">
+            <i [class]="assistance.icon"></i>
+          </div>
+          <h3>{{ assistance.title }}</h3>
+        </div>
+        <ul class="services-list">
+          <li *ngFor="let service of assistance.services">
+            <i class="fas fa-check"></i>
+            {{ service }}
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="contract-info">
+      <h3>Formules disponibles</h3>
+      <div class="contracts-grid">
+        <div class="contract-card" *ngFor="let contract of insuranceDetails.contractTypes">
+          <div class="contract-icon">
+            <i [class]="contract.icon"></i>
+          </div>
+          <h4>{{ contract.type }}</h4>
+          <p class="contract-desc">{{ contract.description }}</p>
+          <p class="contract-duration">
+            <i class="fas fa-calendar-alt"></i>
+            {{ contract.duration }}
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="destinations-section">
+      <h3>Zones de couverture</h3>
+      <div class="destinations-grid">
+        <div class="destination-item" *ngFor="let destination of insuranceDetails.destinations">
+          <i class="fas fa-globe"></i>
+          {{ destination }}
+        </div>
+      </div>
+    </div>
+
+    <div class="benefits-section">
+      <h3>Avantages supplémentaires</h3>
+      <div class="benefits-grid">
+        <div class="benefit-item" *ngFor="let benefit of insuranceDetails.additionalBenefits">
+          <i class="fas fa-plus-circle"></i>
+          {{ benefit }}
+        </div>
+      </div>
+    </div>
+
+    <div class="cta-box">
+      <i class="fas fa-plane"></i>
+      <h3>Prêt pour votre prochain voyage ?</h3>
+      <p>Obtenez votre attestation d'assurance voyage en quelques minutes</p>
+      <a routerLink="/contact" class="btn btn-primary">Souscrire maintenant</a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,174 @@
+<div class="modal-overlay" (click)="onClose()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h2>
+        <i class="fas fa-handshake"></i>
+        {{ isEditMode ? 'Modifier le partenaire' : 'Ajouter un partenaire' }}
+      </h2>
+      <button class="btn-close" (click)="onClose()">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+
+    <div class="modal-body">
+      <!-- Message d'erreur global -->
+      <div *ngIf="errorMessage" class="alert alert-error">
+        <i class="fas fa-exclamation-circle"></i>
+        {{ errorMessage }}
+      </div>
+
+      <form [formGroup]="partnerForm" (ngSubmit)="onSubmit()">
+        <!-- Upload Logo -->
+        <div class="form-section">
+          <h3>Logo du partenaire</h3>
+          <div class="logo-upload-area">
+            <div *ngIf="!logoPreview" class="upload-placeholder">
+              <i class="fas fa-cloud-upload-alt"></i>
+              <p>Cliquez ou glissez une image ici</p>
+              <span class="upload-hint">PNG, JPG ou GIF (Max 2MB)</span>
+              <input 
+                type="file" 
+                accept="image/*" 
+                (change)="onFileSelected($event)"
+                #fileInput>
+              <button type="button" class="btn-upload" (click)="fileInput.click()">
+                <i class="fas fa-image"></i>
+                Choisir une image
+              </button>
+            </div>
+
+            <div *ngIf="logoPreview" class="logo-preview">
+              <img [src]="logoPreview" alt="Aperçu du logo">
+              <button type="button" class="btn-remove-logo" (click)="removeLogo()">
+                <i class="fas fa-times"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Informations de base -->
+        <div class="form-section">
+          <h3>Informations de base</h3>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">
+                Nom du partenaire
+                <span class="required">*</span>
+              </label>
+              <input 
+                type="text" 
+                id="name" 
+                formControlName="name"
+                [class.error]="hasError('name')"
+                placeholder="Ex: STAR Assurances">
+              <span class="error-message" *ngIf="hasError('name')">
+                {{ getErrorMessage('name') }}
+              </span>
+            </div>
+
+            <div class="form-group">
+              <label for="type">
+                Type d'assurance
+                <span class="required">*</span>
+              </label>
+              <select 
+                id="type" 
+                formControlName="type"
+                [class.error]="hasError('type')">
+                <option value="">Sélectionnez un type</option>
+                <option *ngFor="let type of partnerTypes" [value]="type">{{ type }}</option>
+              </select>
+              <span class="error-message" *ngIf="hasError('type')">
+                {{ getErrorMessage('type') }}
+              </span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="description">
+              Description
+              <span class="required">*</span>
+            </label>
+            <textarea 
+              id="description" 
+              formControlName="description"
+              [class.error]="hasError('description')"
+              rows="4"
+              placeholder="Décrivez brièvement ce partenaire..."></textarea>
+            <span class="error-message" *ngIf="hasError('description')">
+              {{ getErrorMessage('description') }}
+            </span>
+          </div>
+
+          <div class="form-group">
+            <label for="website">
+              Site web
+            </label>
+            <input 
+              type="url" 
+              id="website" 
+              formControlName="website"
+              [class.error]="hasError('website')"
+              placeholder="https://www.example.com">
+            <span class="error-message" *ngIf="hasError('website')">
+              {{ getErrorMessage('website') }}
+            </span>
+          </div>
+        </div>
+
+        <!-- Configuration -->
+        <div class="form-section">
+          <h3>Configuration</h3>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label for="displayOrder">
+                Ordre d'affichage
+                <span class="required">*</span>
+              </label>
+              <input 
+                type="number" 
+                id="displayOrder" 
+                formControlName="displayOrder"
+                [class.error]="hasError('displayOrder')"
+                min="1"
+                placeholder="1">
+              <span class="helper-text">Plus le nombre est petit, plus le partenaire apparaît en premier</span>
+              <span class="error-message" *ngIf="hasError('displayOrder')">
+                {{ getErrorMessage('displayOrder') }}
+              </span>
+            </div>
+
+            <div class="form-group">
+              <label class="checkbox-label">
+                <input 
+                  type="checkbox" 
+                  formControlName="active">
+                <span>Partenaire actif</span>
+              </label>
+              <span class="helper-text">Les partenaires inactifs ne sont pas affichés sur le site</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="form-actions">
+          <button type="button" class="btn-secondary" (click)="onClose()" [disabled]="isSubmitting">
+            Annuler
+          </button>
+          <button type="submit" class="btn-primary" [disabled]="isSubmitting">
+            <span *ngIf="!isSubmitting">
+              <i [class]="isEditMode ? 'fas fa-save' : 'fas fa-plus'"></i>
+              {{ isEditMode ? 'Enregistrer' : 'Créer le partenaire' }}
+            </span>
+            <span *ngIf="isSubmitting">
+              <i class="fas fa-spinner fa-spin"></i>
+              Enregistrement...
+            </span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,162 @@
+<div class="content-section">
+  <div class="section-header">
+    <h2>Services</h2>
+    <p>Gérez les services affichés sur votre site</p>
+  </div>
+
+  <!-- Messages -->
+  <div *ngIf="successMessage" class="alert alert-success">
+    <i class="fas fa-check-circle"></i>
+    {{ successMessage }}
+  </div>
+
+  <div *ngIf="errorMessage" class="alert alert-error">
+    <i class="fas fa-exclamation-circle"></i>
+    {{ errorMessage }}
+  </div>
+
+  <!-- Services List -->
+  <div class="services-grid" *ngIf="!isEditing">
+    <div class="info-box">
+      <i class="fas fa-info-circle"></i>
+      <div>
+        <strong>Gestion des services</strong>
+        <p>Cliquez sur un service pour modifier son contenu. Utilisez le toggle pour activer/désactiver l'affichage.</p>
+      </div>
+    </div>
+
+    <div *ngFor="let service of services" class="service-item" [class.inactive]="!service.active">
+      <div class="service-header">
+        <div class="service-icon">
+          <i [class]="service.icon"></i>
+        </div>
+        <div class="service-info">
+          <h4>{{ service.title }}</h4>
+          <p>{{ service.description }}</p>
+        </div>
+        <div class="service-actions">
+          <label class="switch">
+            <input 
+              type="checkbox" 
+              [checked]="service.active"
+              (change)="toggleServiceStatus(service)">
+            <span class="slider"></span>
+          </label>
+          <button class="btn-edit" (click)="editService(service)">
+            <i class="fas fa-edit"></i>
+            Modifier
+          </button>
+        </div>
+      </div>
+      <div class="service-features">
+        <span *ngFor="let feature of service.features" class="feature-tag">
+          <i class="fas fa-check"></i>
+          {{ feature }}
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Service Form -->
+  <div class="edit-form" *ngIf="isEditing && selectedService">
+    <div class="form-section">
+      <h3>
+        <i class="fas fa-edit"></i>
+        Modifier le service
+      </h3>
+
+      <div class="form-group">
+        <label>
+          Titre
+          <span class="required">*</span>
+        </label>
+        <input 
+          type="text" 
+          [(ngModel)]="selectedService.title"
+          placeholder="Ex: Assurance Automobile">
+      </div>
+
+      <div class="form-group">
+        <label>
+          Description
+          <span class="required">*</span>
+        </label>
+        <textarea 
+          [(ngModel)]="selectedService.description"
+          rows="3"
+          placeholder="Description courte du service..."></textarea>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>
+            Icône
+            <span class="required">*</span>
+          </label>
+          <input 
+            type="text" 
+            [(ngModel)]="selectedService.icon"
+            placeholder="Ex: fas fa-car">
+          <span class="helper-text">
+            <a href="https://fontawesome.com/icons" target="_blank">
+              Voir les icônes disponibles
+            </a>
+          </span>
+        </div>
+
+        <div class="form-group">
+          <label>
+            Statut
+          </label>
+          <label class="checkbox-label">
+            <input 
+              type="checkbox" 
+              [(ngModel)]="selectedService.active">
+            <span>Service actif</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Features -->
+      <div class="form-group">
+        <label>
+          Caractéristiques
+          <span class="required">*</span>
+        </label>
+        <div class="dynamic-list">
+          <div 
+            *ngFor="let feature of selectedService.features; let i = index; trackBy: trackByIndex" 
+            class="dynamic-item">
+            <input 
+              type="text" 
+              [(ngModel)]="selectedService.features[i]"
+              placeholder="Ex: Responsabilité civile">
+            <button 
+              type="button" 
+              class="btn-remove" 
+              (click)="removeFeature(i)"
+              *ngIf="selectedService.features.length > 1">
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+          <button type="button" class="btn-add" (click)="addFeature()">
+            <i class="fas fa-plus"></i>
+            Ajouter une caractéristique
+          </button>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="form-actions">
+        <button type="button" class="btn-secondary" (click)="cancelEdit()">
+          <i class="fas fa-times"></i>
+          Annuler
+        </button>
+        <button type="button" class="btn-primary" (click)="saveService()">
+          <i class="fas fa-save"></i>
+          Enregistrer les modifications
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

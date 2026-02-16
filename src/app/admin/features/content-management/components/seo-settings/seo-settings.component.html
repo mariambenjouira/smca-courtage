@@ -1,0 +1,309 @@
+<div class="content-section">
+  <div class="section-header">
+    <h2>SEO & Métadonnées</h2>
+    <p>Optimisez le référencement de votre site web</p>
+  </div>
+
+  <!-- Messages -->
+  <div *ngIf="successMessage" class="alert alert-success">
+    <i class="fas fa-check-circle"></i>
+    {{ successMessage }}
+  </div>
+
+  <div *ngIf="errorMessage" class="alert alert-error">
+    <i class="fas fa-exclamation-circle"></i>
+    {{ errorMessage }}
+  </div>
+
+  <form [formGroup]="seoForm" (ngSubmit)="onSubmit()">
+    <!-- Home Page SEO -->
+    <div class="form-section">
+      <h3>
+        <i class="fas fa-home"></i>
+        Page d'accueil
+      </h3>
+
+      <div class="form-group">
+        <label for="homeTitle">
+          Titre SEO
+          <span class="required">*</span>
+          <span class="char-count" [class.warning]="getCharacterCount('homeTitle') > 60">
+            {{ getCharacterCount('homeTitle') }}/60
+          </span>
+        </label>
+        <input 
+          type="text" 
+          id="homeTitle" 
+          formControlName="homeTitle"
+          [class.error]="hasError('homeTitle')"
+          placeholder="Ex: SMCA Courtage - Courtier en Assurance Tunisie">
+        <span class="helper-text">Longueur recommandée : 50-60 caractères</span>
+        <span class="error-message" *ngIf="hasError('homeTitle')">
+          {{ getErrorMessage('homeTitle') }}
+        </span>
+      </div>
+
+      <div class="form-group">
+        <label for="homeDescription">
+          Meta Description
+          <span class="required">*</span>
+          <span class="char-count" [class.warning]="getCharacterCount('homeDescription') > 160">
+            {{ getCharacterCount('homeDescription') }}/160
+          </span>
+        </label>
+        <textarea 
+          id="homeDescription" 
+          formControlName="homeDescription"
+          [class.error]="hasError('homeDescription')"
+          rows="3"
+          placeholder="Description qui apparaîtra dans les résultats Google..."></textarea>
+        <span class="helper-text">Longueur recommandée : 150-160 caractères</span>
+        <span class="error-message" *ngIf="hasError('homeDescription')">
+          {{ getErrorMessage('homeDescription') }}
+        </span>
+      </div>
+
+      <div class="form-group">
+        <label for="homeKeywords">
+          Mots-clés
+        </label>
+        <input 
+          type="text" 
+          id="homeKeywords" 
+          formControlName="homeKeywords"
+          placeholder="courtier assurance, tunisie, smca">
+        <span class="helper-text">Séparez les mots-clés par des virgules</span>
+      </div>
+    </div>
+
+    <!-- About Page SEO -->
+    <div class="form-section">
+      <h3>
+        <i class="fas fa-info-circle"></i>
+        Page À propos
+      </h3>
+
+      <div class="form-group">
+        <label for="aboutTitle">
+          Titre SEO
+          <span class="required">*</span>
+          <span class="char-count" [class.warning]="getCharacterCount('aboutTitle') > 60">
+            {{ getCharacterCount('aboutTitle') }}/60
+          </span>
+        </label>
+        <input 
+          type="text" 
+          id="aboutTitle" 
+          formControlName="aboutTitle"
+          [class.error]="hasError('aboutTitle')"
+          placeholder="Ex: À Propos - SMCA Courtage">
+        <span class="error-message" *ngIf="hasError('aboutTitle')">
+          {{ getErrorMessage('aboutTitle') }}
+        </span>
+      </div>
+
+      <div class="form-group">
+        <label for="aboutDescription">
+          Meta Description
+          <span class="required">*</span>
+          <span class="char-count" [class.warning]="getCharacterCount('aboutDescription') > 160">
+            {{ getCharacterCount('aboutDescription') }}/160
+          </span>
+        </label>
+        <textarea 
+          id="aboutDescription" 
+          formControlName="aboutDescription"
+          [class.error]="hasError('aboutDescription')"
+          rows="3"
+          placeholder="Description de la page À propos..."></textarea>
+        <span class="error-message" *ngIf="hasError('aboutDescription')">
+          {{ getErrorMessage('aboutDescription') }}
+        </span>
+      </div>
+
+      <div class="form-group">
+        <label for="aboutKeywords">
+          Mots-clés
+        </label>
+        <input 
+          type="text" 
+          id="aboutKeywords" 
+          formControlName="aboutKeywords"
+          placeholder="courtier indépendant, expérience, équipe">
+      </div>
+    </div>
+
+    <!-- Contact Page SEO -->
+    <div class="form-section">
+      <h3>
+        <i class="fas fa-envelope"></i>
+        Page Contact
+      </h3>
+
+      <div class="form-group">
+        <label for="contactTitle">
+          Titre SEO
+          <span class="required">*</span>
+          <span class="char-count" [class.warning]="getCharacterCount('contactTitle') > 60">
+            {{ getCharacterCount('contactTitle') }}/60
+          </span>
+        </label>
+        <input 
+          type="text" 
+          id="contactTitle" 
+          formControlName="contactTitle"
+          [class.error]="hasError('contactTitle')"
+          placeholder="Ex: Contact - SMCA Courtage">
+        <span class="error-message" *ngIf="hasError('contactTitle')">
+          {{ getErrorMessage('contactTitle') }}
+        </span>
+      </div>
+
+      <div class="form-group">
+        <label for="contactDescription">
+          Meta Description
+          <span class="required">*</span>
+          <span class="char-count" [class.warning]="getCharacterCount('contactDescription') > 160">
+            {{ getCharacterCount('contactDescription') }}/160
+          </span>
+        </label>
+        <textarea 
+          id="contactDescription" 
+          formControlName="contactDescription"
+          [class.error]="hasError('contactDescription')"
+          rows="3"
+          placeholder="Description de la page Contact..."></textarea>
+        <span class="error-message" *ngIf="hasError('contactDescription')">
+          {{ getErrorMessage('contactDescription') }}
+        </span>
+      </div>
+
+      <div class="form-group">
+        <label for="contactKeywords">
+          Mots-clés
+        </label>
+        <input 
+          type="text" 
+          id="contactKeywords" 
+          formControlName="contactKeywords"
+          placeholder="contact, devis, demande">
+      </div>
+    </div>
+
+    <!-- Global Settings -->
+    <div class="form-section">
+      <h3>
+        <i class="fas fa-globe"></i>
+        Paramètres globaux
+      </h3>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="siteName">
+            Nom du site
+            <span class="required">*</span>
+          </label>
+          <input 
+            type="text" 
+            id="siteName" 
+            formControlName="siteName"
+            [class.error]="hasError('siteName')"
+            placeholder="Ex: SMCA Courtage">
+          <span class="error-message" *ngIf="hasError('siteName')">
+            {{ getErrorMessage('siteName') }}
+          </span>
+        </div>
+
+        <div class="form-group">
+          <label for="siteUrl">
+            URL du site
+            <span class="required">*</span>
+          </label>
+          <input 
+            type="url" 
+            id="siteUrl" 
+            formControlName="siteUrl"
+            [class.error]="hasError('siteUrl')"
+            placeholder="https://www.smca-courtage.tn">
+          <span class="error-message" *ngIf="hasError('siteUrl')">
+            {{ getErrorMessage('siteUrl') }}
+          </span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="robotsTxt">
+          Robots.txt
+        </label>
+        <textarea 
+          id="robotsTxt" 
+          formControlName="robotsTxt"
+          rows="5"
+          placeholder="User-agent: *
+Disallow: /admin/
+Allow: /"></textarea>
+        <span class="helper-text">Instructions pour les robots des moteurs de recherche</span>
+      </div>
+    </div>
+
+    <!-- Analytics & Tracking -->
+    <div class="form-section">
+      <h3>
+        <i class="fas fa-chart-line"></i>
+        Analytics & Tracking
+      </h3>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="googleAnalyticsId">
+            Google Analytics ID
+          </label>
+          <input 
+            type="text" 
+            id="googleAnalyticsId" 
+            formControlName="googleAnalyticsId"
+            placeholder="Ex: G-XXXXXXXXXX">
+          <span class="helper-text">Format: G-XXXXXXXXXX ou UA-XXXXXXXXX-X</span>
+        </div>
+
+        <div class="form-group">
+          <label for="facebookPixelId">
+            Facebook Pixel ID
+          </label>
+          <input 
+            type="text" 
+            id="facebookPixelId" 
+            formControlName="facebookPixelId"
+            placeholder="Ex: 1234567890123456">
+          <span class="helper-text">ID du pixel Facebook (16 chiffres)</span>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <i class="fas fa-info-circle"></i>
+        <div>
+          <strong>Configuration des outils de tracking</strong>
+          <p>Une fois ces IDs configurés, les scripts de tracking seront automatiquement ajoutés à toutes les pages du site.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="form-actions">
+      <button type="button" class="btn-secondary" (click)="loadSettings()">
+        <i class="fas fa-undo"></i>
+        Annuler
+      </button>
+      <button type="submit" class="btn-primary" [disabled]="isSubmitting || seoForm.invalid">
+        <span *ngIf="!isSubmitting">
+          <i class="fas fa-save"></i>
+          Enregistrer les paramètres SEO
+        </span>
+        <span *ngIf="isSubmitting">
+          <i class="fas fa-spinner fa-spin"></i>
+          Enregistrement...
+        </span>
+      </button>
+    </div>
+  </form>
+</div>

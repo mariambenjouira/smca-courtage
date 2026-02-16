@@ -1,0 +1,144 @@
+<div class="login-page">
+  <div class="login-container">
+    <!-- Left Side - Branding -->
+    <div class="login-left">
+      <div class="branding">
+        <div class="logo">
+          <img src="assets/images/logo/smca-logo.png" alt="SMCA Courtage">
+        </div>
+        <h1>SMCA Courtage</h1>
+        <p class="tagline">Espace d'Administration</p>
+        <div class="features">
+          <div class="feature-item">
+            <i class="fas fa-shield-alt"></i>
+            <span>Sécurisé</span>
+          </div>
+          <div class="feature-item">
+            <i class="fas fa-chart-line"></i>
+            <span>Tableau de bord</span>
+          </div>
+          <div class="feature-item">
+            <i class="fas fa-users"></i>
+            <span>Gestion clients</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Side - Login Form -->
+    <div class="login-right">
+      <div class="login-form-wrapper">
+        <div class="login-header">
+          <h2>Connexion</h2>
+          <p>Accédez à votre espace d'administration</p>
+        </div>
+
+        <!-- Message d'erreur -->
+        <div *ngIf="errorMessage" class="alert alert-error">
+          <i class="fas fa-exclamation-circle"></i>
+          {{ errorMessage }}
+        </div>
+
+        <!-- Identifiants de test -->
+        <div class="demo-credentials">
+          <i class="fas fa-info-circle"></i>
+          <div>
+            <strong>Identifiants de test :</strong><br>
+            Email: admin@smca.tn<br>
+            Mot de passe: admin123
+          </div>
+        </div>
+
+        <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+          <!-- Email -->
+          <div class="form-group">
+            <label for="email">
+              <i class="fas fa-envelope"></i>
+              Adresse email
+            </label>
+            <input 
+              type="email" 
+              id="email" 
+              formControlName="email"
+              [class.error]="hasError('email')"
+              placeholder="admin@smca.tn"
+              autocomplete="email">
+            <span class="error-message" *ngIf="hasError('email')">
+              {{ getErrorMessage('email') }}
+            </span>
+          </div>
+
+          <!-- Password -->
+          <div class="form-group">
+            <label for="password">
+              <i class="fas fa-lock"></i>
+              Mot de passe
+            </label>
+            <div class="password-input-wrapper">
+              <input 
+                [type]="showPassword ? 'text' : 'password'" 
+                id="password" 
+                formControlName="password"
+                [class.error]="hasError('password')"
+                placeholder="••••••••"
+                autocomplete="current-password">
+              <button 
+                type="button" 
+                class="toggle-password"
+                (click)="togglePasswordVisibility()"
+                [attr.aria-label]="showPassword ? 'Masquer le mot de passe' : 'Afficher le mot de passe'">
+                <i [class]="showPassword ? 'fas fa-eye-slash' : 'fas fa-eye'"></i>
+              </button>
+            </div>
+            <span class="error-message" *ngIf="hasError('password')">
+              {{ getErrorMessage('password') }}
+            </span>
+          </div>
+
+          <!-- Remember Me & Forgot Password -->
+          <div class="form-options">
+            <label class="checkbox-label">
+              <input type="checkbox" formControlName="rememberMe">
+              <span>Se souvenir de moi</span>
+            </label>
+            <a href="#" class="forgot-password">Mot de passe oublié ?</a>
+          </div>
+
+          <!-- Submit Button -->
+          <button 
+            type="submit" 
+            class="btn-login"
+            [disabled]="isLoading">
+            <span *ngIf="!isLoading">
+              <i class="fas fa-sign-in-alt"></i>
+              Se connecter
+            </span>
+            <span *ngIf="isLoading">
+              <i class="fas fa-spinner fa-spin"></i>
+              Connexion en cours...
+            </span>
+          </button>
+        </form>
+
+        <!-- Footer -->
+        <div class="login-footer">
+          <p>
+            <i class="fas fa-lock"></i>
+            Connexion sécurisée SSL
+          </p>
+          <a routerLink="/" class="back-to-site">
+            <i class="fas fa-arrow-left"></i>
+            Retour au site
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Background Animation -->
+  <div class="background-animation">
+    <div class="circle circle-1"></div>
+    <div class="circle circle-2"></div>
+    <div class="circle circle-3"></div>
+  </div>
+</div>

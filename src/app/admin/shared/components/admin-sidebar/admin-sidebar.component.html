@@ -1,0 +1,16 @@
+<aside class="admin-sidebar" id="adminSidebar">
+  <nav class="sidebar-nav">
+    <ul class="nav-list">
+      <li *ngFor="let item of menuItems" class="nav-item">
+        <a 
+          [routerLink]="item.route" 
+          routerLinkActive="active"
+          class="nav-link">
+          <i [class]="item.icon"></i>
+          <span>{{ item.label }}</span>
+          <span *ngIf="item.badge" class="badge">{{ item.badge }}</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+</aside>

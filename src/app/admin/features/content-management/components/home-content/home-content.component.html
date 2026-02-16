@@ -1,0 +1,262 @@
+<div class="content-section">
+  <div class="section-header">
+    <h2>Contenu de la page d'accueil</h2>
+    <p>Modifiez les textes et informations de la page d'accueil</p>
+  </div>
+
+  <!-- Messages -->
+  <div *ngIf="successMessage" class="alert alert-success">
+    <i class="fas fa-check-circle"></i>
+    {{ successMessage }}
+  </div>
+
+  <div *ngIf="errorMessage" class="alert alert-error">
+    <i class="fas fa-exclamation-circle"></i>
+    {{ errorMessage }}
+  </div>
+
+  <form [formGroup]="homeForm" (ngSubmit)="onSubmit()">
+    <!-- Hero Section -->
+    <div class="form-section">
+      <h3>
+        <i class="fas fa-image"></i>
+        Section Hero (Bannière principale)
+      </h3>
+
+      <div class="form-group">
+        <label for="heroTitle">
+          Titre principal
+          <span class="required">*</span>
+        </label>
+        <input 
+          type="text" 
+          id="heroTitle" 
+          formControlName="heroTitle"
+          [class.error]="hasError('heroTitle')"
+          placeholder="Ex: SMCA Courtage">
+        <span class="error-message" *ngIf="hasError('heroTitle')">
+          {{ getErrorMessage('heroTitle') }}
+        </span>
+      </div>
+
+      <div class="form-group">
+        <label for="heroSubtitle">
+          Sous-titre
+          <span class="required">*</span>
+        </label>
+        <input 
+          type="text" 
+          id="heroSubtitle" 
+          formControlName="heroSubtitle"
+          [class.error]="hasError('heroSubtitle')"
+          placeholder="Ex: Votre Partenaire de Confiance en Assurance">
+        <span class="error-message" *ngIf="hasError('heroSubtitle')">
+          {{ getErrorMessage('heroSubtitle') }}
+        </span>
+      </div>
+
+      <div class="form-group">
+        <label for="heroDescription">
+          Description
+          <span class="required">*</span>
+        </label>
+        <textarea 
+          id="heroDescription" 
+          formControlName="heroDescription"
+          [class.error]="hasError('heroDescription')"
+          rows="3"
+          placeholder="Ex: Expert en courtage d'assurance en Tunisie..."></textarea>
+        <span class="error-message" *ngIf="hasError('heroDescription')">
+          {{ getErrorMessage('heroDescription') }}
+        </span>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="heroCtaPrimary">
+            Bouton principal
+            <span class="required">*</span>
+          </label>
+          <input 
+            type="text" 
+            id="heroCtaPrimary" 
+            formControlName="heroCtaPrimary"
+            [class.error]="hasError('heroCtaPrimary')"
+            placeholder="Ex: Demander un devis">
+          <span class="error-message" *ngIf="hasError('heroCtaPrimary')">
+            {{ getErrorMessage('heroCtaPrimary') }}
+          </span>
+        </div>
+
+        <div class="form-group">
+          <label for="heroCtaSecondary">
+            Bouton secondaire
+            <span class="required">*</span>
+          </label>
+          <input 
+            type="text" 
+            id="heroCtaSecondary" 
+            formControlName="heroCtaSecondary"
+            [class.error]="hasError('heroCtaSecondary')"
+            placeholder="Ex: Nos services">
+          <span class="error-message" *ngIf="hasError('heroCtaSecondary')">
+            {{ getErrorMessage('heroCtaSecondary') }}
+          </span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="heroBackgroundImage">
+          Image de fond (URL)
+        </label>
+        <input 
+          type="text" 
+          id="heroBackgroundImage" 
+          formControlName="heroBackgroundImage"
+          placeholder="Ex: assets/images/hero-bg.jpg">
+        <span class="helper-text">Laissez vide pour utiliser l'image par défaut</span>
+      </div>
+    </div>
+
+    <!-- Mission Section -->
+    <div class="form-section">
+      <h3>
+        <i class="fas fa-bullseye"></i>
+        Section Mission
+      </h3>
+
+      <div class="form-group">
+        <label for="missionTitle">
+          Titre de la mission
+          <span class="required">*</span>
+        </label>
+        <input 
+          type="text" 
+          id="missionTitle" 
+          formControlName="missionTitle"
+          [class.error]="hasError('missionTitle')"
+          placeholder="Ex: Notre Mission">
+        <span class="error-message" *ngIf="hasError('missionTitle')">
+          {{ getErrorMessage('missionTitle') }}
+        </span>
+      </div>
+
+      <div class="form-group">
+        <label for="missionDescription">
+          Description de la mission
+          <span class="required">*</span>
+        </label>
+        <textarea 
+          id="missionDescription" 
+          formControlName="missionDescription"
+          [class.error]="hasError('missionDescription')"
+          rows="4"
+          placeholder="Décrivez votre mission..."></textarea>
+        <span class="error-message" *ngIf="hasError('missionDescription')">
+          {{ getErrorMessage('missionDescription') }}
+        </span>
+      </div>
+    </div>
+
+    <!-- Statistics Section -->
+    <div class="form-section">
+      <h3>
+        <i class="fas fa-chart-bar"></i>
+        Statistiques
+      </h3>
+
+      <div class="stats-grid">
+        <div class="stat-input">
+          <label for="statsClients">
+            <i class="fas fa-users"></i>
+            Clients
+            <span class="required">*</span>
+          </label>
+          <input 
+            type="number" 
+            id="statsClients" 
+            formControlName="statsClients"
+            [class.error]="hasError('statsClients')"
+            min="0"
+            placeholder="500">
+          <span class="error-message" *ngIf="hasError('statsClients')">
+            {{ getErrorMessage('statsClients') }}
+          </span>
+        </div>
+
+        <div class="stat-input">
+          <label for="statsExperience">
+            <i class="fas fa-calendar"></i>
+            Années d'expérience
+            <span class="required">*</span>
+          </label>
+          <input 
+            type="number" 
+            id="statsExperience" 
+            formControlName="statsExperience"
+            [class.error]="hasError('statsExperience')"
+            min="0"
+            placeholder="20">
+          <span class="error-message" *ngIf="hasError('statsExperience')">
+            {{ getErrorMessage('statsExperience') }}
+          </span>
+        </div>
+
+        <div class="stat-input">
+          <label for="statsPartners">
+            <i class="fas fa-handshake"></i>
+            Partenaires
+            <span class="required">*</span>
+          </label>
+          <input 
+            type="number" 
+            id="statsPartners" 
+            formControlName="statsPartners"
+            [class.error]="hasError('statsPartners')"
+            min="0"
+            placeholder="8">
+          <span class="error-message" *ngIf="hasError('statsPartners')">
+            {{ getErrorMessage('statsPartners') }}
+          </span>
+        </div>
+
+        <div class="stat-input">
+          <label for="statsSatisfaction">
+            <i class="fas fa-smile"></i>
+            Satisfaction (%)
+            <span class="required">*</span>
+          </label>
+          <input 
+            type="number" 
+            id="statsSatisfaction" 
+            formControlName="statsSatisfaction"
+            [class.error]="hasError('statsSatisfaction')"
+            min="0"
+            max="100"
+            placeholder="98">
+          <span class="error-message" *ngIf="hasError('statsSatisfaction')">
+            {{ getErrorMessage('statsSatisfaction') }}
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="form-actions">
+      <button type="button" class="btn-secondary" (click)="loadContent()">
+        <i class="fas fa-undo"></i>
+        Annuler
+      </button>
+      <button type="submit" class="btn-primary" [disabled]="isSubmitting || homeForm.invalid">
+        <span *ngIf="!isSubmitting">
+          <i class="fas fa-save"></i>
+          Enregistrer les modifications
+        </span>
+        <span *ngIf="isSubmitting">
+          <i class="fas fa-spinner fa-spin"></i>
+          Enregistrement...
+        </span>
+      </button>
+    </div>
+  </form>
+</div>

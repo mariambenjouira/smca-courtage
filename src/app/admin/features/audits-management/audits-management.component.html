@@ -1,0 +1,217 @@
+<div class="admin-layout">
+  <app-admin-sidebar></app-admin-sidebar>
+  
+  <div class="admin-main">
+    <app-admin-header></app-admin-header>
+    
+    <div class="admin-content">
+      <div class="audits-container">
+        <!-- Header -->
+        <div class="page-header">
+          <div>
+            <h1>Gestion des Demandes d'Audit</h1>
+            <p class="subtitle">Demandes d'audit personnalisé</p>
+          </div>
+          <div class="header-actions">
+            <button class="btn-secondary" (click)="exportToCSV()">
+              <i class="fas fa-download"></i>
+              Exporter
+            </button>
+            <button class="btn-primary" (click)="loadAudits()">
+              <i class="fas fa-sync-alt"></i>
+              Actualiser
+            </button>
+          </div>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="stats-cards">
+          <div class="stat-card" [class.active]="statusFilter === 'all'" (click)="onStatusFilterChange('all')">
+            <div class="stat-icon" style="background: #667eea;">
+              <i class="fas fa-clipboard-check"></i>
+            </div>
+            <div class="stat-content">
+              <span class="stat-label">Total</span>
+              <h3 class="stat-value">{{ stats.total }}</h3>
+            </div>
+          </div>
+
+          <div class="stat-card" [class.active]="statusFilter === 'nouveau'" (click)="onStatusFilterChange('nouveau')">
+            <div class="stat-icon" style="background: #f093fb;">
+              <i class="fas fa-star"></i>
+            </div>
+            <div class="stat-content">
+              <span class="stat-label">Nouveaux</span>
+              <h3 class="stat-value">{{ stats.nouveau }}</h3>
+            </div>
+          </div>
+
+          <div class="stat-card" [class.active]="statusFilter === 'en_cours'" (click)="onStatusFilterChange('en_cours')">
+            <div class="stat-icon" style="background: #4facfe;">
+              <i class="fas fa-clock"></i>
+            </div>
+            <div class="stat-content">
+              <span class="stat-label">En cours</span>
+              <h3 class="stat-value">{{ stats.en_cours }}</h3>
+            </div>
+          </div>
+
+          <div class="stat-card" [class.active]="statusFilter === 'traite'" (click)="onStatusFilterChange('traite')">
+            <div class="stat-icon" style="background: #28a745;">
+              <i class="fas fa-check-circle"></i>
+            </div>
+            <div class="stat-content">
+              <span class="stat-label">Traités</span>
+              <h3 class="stat-value">{{ stats.traite }}</h3>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="filters-section">
+          <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input 
+              type="text" 
+              placeholder="Rechercher par nom, prénom, email, société..."
+              [value]="searchTerm"
+              (input)="onSearchChange($any($event.target).value)">
+          </div>
+
+          <div class="filter-group">
+            <select (change)="onPriorityFilterChange($any($event.target).value)" [value]="priorityFilter">
+              <option value="all">Toutes les priorités</option>
+              <option value="urgente">Urgente</option>
+              <option value="haute">Haute</option>
+              <option value="normale">Normale</option>
+              <option value="basse">Basse</option>
+            </select>
+
+            <select (change)="onSecteurFilterChange($any($event.target).value)" [value]="secteurFilter">
+              <option value="all">Tous les secteurs</option>
+              <option *ngFor="let secteur of secteurs" [value]="secteur">{{ secteur }}</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Loading State -->
+        <div *ngIf="isLoading" class="loading-state">
+          <i class="fas fa-spinner fa-spin"></i>
+          <p>Chargement des demandes d'audit...</p>
+        </div>
+
+        <!-- Empty State -->
+        <div *ngIf="!isLoading && filteredAudits.length === 0" class="empty-state">
+          <i class="fas fa-inbox"></i>
+          <h3>Aucune demande d'audit trouvée</h3>
+          <p>Aucune demande ne correspond à vos critères de recherche.</p>
+        </div>
+
+        <!-- Audits Table -->
+        <div *ngIf="!isLoading && filteredAudits.length > 0" class="audits-table-wrapper">
+          <table class="audits-table">
+            <thead>
+              <tr>
+                <th>Contact</th>
+                <th>Société</th>
+                <th>Secteur</th>
+                <th>Employés</th>
+                <th>Types d'assurance</th>
+                <th>Priorité</th>
+                <th>Statut</th>
+                <th>Date</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let audit of filteredAudits" [class]="'priority-' + audit.priority">
+                <td>
+                  <div class="contact-info">
+                    <div class="contact-avatar">
+                      <i class="fas fa-user-tie"></i>
+                    </div>
+                    <div>
+                      <strong>{{ audit.prenom }} {{ audit.nom }}</strong>
+                      <div class="contact-meta">
+                        <i class="fas fa-envelope"></i>
+                        {{ audit.email }}
+                      </div>
+                      <div class="contact-meta">
+                        <i class="fas fa-phone"></i>
+                        {{ audit.telephone }}
+                      </div>
+                    </div>
+                  </div>
+                </td>
+                <td>
+                  <strong>{{ audit.societe }}</strong>
+                </td>
+                <td>
+                  <span class="secteur-badge">{{ audit.secteurActivite }}</span>
+                </td>
+                <td>
+                  <span *ngIf="audit.nombreEmployes" class="employees-count">
+                    <i class="fas fa-users"></i>
+                    {{ audit.nombreEmployes }}
+                  </span>
+                  <span *ngIf="!audit.nombreEmployes" class="text-muted">-</span>
+                </td>
+                <td>
+                  <div class="insurance-types">
+                    <span class="type-badge-small" *ngFor="let type of audit.typeAssurance">
+                      {{ type }}
+                    </span>
+                  </div>
+                </td>
+                <td>
+                  <span [class]="'priority-badge ' + getPriorityClass(audit.priority)">
+                    {{ getPriorityLabel(audit.priority) }}
+                  </span>
+                </td>
+                <td>
+                  <select 
+                    [value]="audit.status" 
+                    (change)="changeStatus(audit.id, $any($event.target).value)"
+                    [class]="'status-select ' + getStatusClass(audit.status)">
+                    <option value="nouveau">Nouveau</option>
+                    <option value="en_cours">En cours</option>
+                    <option value="traite">Traité</option>
+                    <option value="archive">Archivé</option>
+                  </select>
+                </td>
+                <td>
+                  <span class="date-text">{{ getTimeAgo(audit.createdAt) }}</span>
+                </td>
+                <td>
+                  <div class="action-buttons">
+                    <button 
+                      class="btn-icon btn-view" 
+                      (click)="viewDetails(audit)"
+                      title="Voir les détails">
+                      <i class="fas fa-eye"></i>
+                    </button>
+                    <button 
+                      class="btn-icon btn-delete" 
+                      (click)="deleteAudit(audit.id)"
+                      title="Supprimer">
+                      <i class="fas fa-trash"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Détails -->
+<app-audit-details-modal
+  *ngIf="showModal && selectedAudit"
+  [audit]="selectedAudit"
+  (close)="closeModal()"
+  (statusChanged)="changeStatus($event.id, $event.status)"
+  (deleted)="deleteAudit($event)">
+</app-audit-details-modal>

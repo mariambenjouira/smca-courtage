@@ -1,0 +1,232 @@
+<div class="content-section">
+  <div class="section-header">
+    <h2>Contenu de la page "À propos"</h2>
+    <p>Modifiez les informations de votre entreprise</p>
+  </div>
+
+  <!-- Messages -->
+  <div *ngIf="successMessage" class="alert alert-success">
+    <i class="fas fa-check-circle"></i>
+    {{ successMessage }}
+  </div>
+
+  <div *ngIf="errorMessage" class="alert alert-error">
+    <i class="fas fa-exclamation-circle"></i>
+    {{ errorMessage }}
+  </div>
+
+  <form [formGroup]="aboutForm" (ngSubmit)="onSubmit()">
+    <!-- Who We Are Section -->
+    <div class="form-section">
+      <h3>
+        <i class="fas fa-building"></i>
+        Qui sommes-nous ?
+      </h3>
+
+      <div class="form-group">
+        <label for="whoWeAreTitle">
+          Titre
+          <span class="required">*</span>
+        </label>
+        <input 
+          type="text" 
+          id="whoWeAreTitle" 
+          formControlName="whoWeAreTitle"
+          [class.error]="hasError('whoWeAreTitle')"
+          placeholder="Ex: Qui sommes-nous ?">
+        <span class="error-message" *ngIf="hasError('whoWeAreTitle')">
+          {{ getErrorMessage('whoWeAreTitle') }}
+        </span>
+      </div>
+
+      <div class="form-group">
+        <label for="whoWeAreDescription">
+          Description
+          <span class="required">*</span>
+        </label>
+        <textarea 
+          id="whoWeAreDescription" 
+          formControlName="whoWeAreDescription"
+          [class.error]="hasError('whoWeAreDescription')"
+          rows="6"
+          placeholder="Présentez votre entreprise..."></textarea>
+        <span class="helper-text">
+          {{ aboutForm.get('whoWeAreDescription')?.value?.length || 0 }} caractères (min. 50)
+        </span>
+        <span class="error-message" *ngIf="hasError('whoWeAreDescription')">
+          {{ getErrorMessage('whoWeAreDescription') }}
+        </span>
+      </div>
+
+      <div class="form-group">
+        <label for="whoWeAreImage">
+          Image (URL)
+        </label>
+        <input 
+          type="text" 
+          id="whoWeAreImage" 
+          formControlName="whoWeAreImage"
+          placeholder="Ex: assets/images/about/team.jpg">
+        <span class="helper-text">URL de l'image d'illustration</span>
+      </div>
+    </div>
+
+    <!-- Our Role Section -->
+    <div class="form-section">
+      <h3>
+        <i class="fas fa-tasks"></i>
+        Notre Rôle
+      </h3>
+
+      <div class="form-group">
+        <label for="ourRoleTitle">
+          Titre
+          <span class="required">*</span>
+        </label>
+        <input 
+          type="text" 
+          id="ourRoleTitle" 
+          formControlName="ourRoleTitle"
+          [class.error]="hasError('ourRoleTitle')"
+          placeholder="Ex: Notre Rôle">
+        <span class="error-message" *ngIf="hasError('ourRoleTitle')">
+          {{ getErrorMessage('ourRoleTitle') }}
+        </span>
+      </div>
+
+      <div class="form-group">
+        <label for="ourRoleDescription">
+          Description
+          <span class="required">*</span>
+        </label>
+        <textarea 
+          id="ourRoleDescription" 
+          formControlName="ourRoleDescription"
+          [class.error]="hasError('ourRoleDescription')"
+          rows="3"
+          placeholder="Décrivez votre rôle..."></textarea>
+        <span class="error-message" *ngIf="hasError('ourRoleDescription')">
+          {{ getErrorMessage('ourRoleDescription') }}
+        </span>
+      </div>
+
+      <!-- Role Points -->
+      <div class="form-group">
+        <label>
+          Points clés
+          <span class="required">*</span>
+        </label>
+        <div class="dynamic-list">
+          <div 
+            *ngFor="let point of ourRolePoints.controls; let i = index" 
+            class="dynamic-item">
+            <input 
+              type="text" 
+              [formControl]="$any(point)"
+              placeholder="Ex: Analyse de vos besoins">
+            <button 
+              type="button" 
+              class="btn-remove" 
+              (click)="removeRolePoint(i)"
+              *ngIf="ourRolePoints.length > 1">
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+          <button type="button" class="btn-add" (click)="addRolePoint()">
+            <i class="fas fa-plus"></i>
+            Ajouter un point
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Our Values Section -->
+    <div class="form-section">
+      <h3>
+        <i class="fas fa-heart"></i>
+        Nos Valeurs
+      </h3>
+
+      <div class="values-list" formArrayName="ourValues">
+        <div 
+          *ngFor="let value of ourValues.controls; let i = index" 
+          [formGroupName]="i"
+          class="value-card">
+          <div class="value-header">
+            <h4>Valeur {{ i + 1 }}</h4>
+            <button 
+              type="button" 
+              class="btn-remove" 
+              (click)="removeValue(i)"
+              *ngIf="ourValues.length > 1">
+              <i class="fas fa-trash"></i>
+            </button>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>
+                Titre
+                <span class="required">*</span>
+              </label>
+              <input 
+                type="text" 
+                formControlName="title"
+                placeholder="Ex: Indépendance">
+            </div>
+
+            <div class="form-group">
+              <label>
+                Icône
+                <span class="required">*</span>
+              </label>
+              <input 
+                type="text" 
+                formControlName="icon"
+                placeholder="Ex: fas fa-handshake">
+              <span class="helper-text">
+                <a href="https://fontawesome.com/icons" target="_blank">
+                  Voir les icônes disponibles
+                </a>
+              </span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>
+              Description
+              <span class="required">*</span>
+            </label>
+            <textarea 
+              formControlName="description"
+              rows="2"
+              placeholder="Décrivez cette valeur..."></textarea>
+          </div>
+        </div>
+
+        <button type="button" class="btn-add-large" (click)="addValue()">
+          <i class="fas fa-plus-circle"></i>
+          Ajouter une valeur
+        </button>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="form-actions">
+      <button type="button" class="btn-secondary" (click)="loadContent()">
+        <i class="fas fa-undo"></i>
+        Annuler
+      </button>
+      <button type="submit" class="btn-primary" [disabled]="isSubmitting || aboutForm.invalid">
+        <span *ngIf="!isSubmitting">
+          <i class="fas fa-save"></i>
+          Enregistrer les modifications
+        </span>
+        <span *ngIf="isSubmitting">
+          <i class="fas fa-spinner fa-spin"></i>
+          Enregistrement...
+        </span>
+      </button>
+    </div>
+  </form>
+</div>

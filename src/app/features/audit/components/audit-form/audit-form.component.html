@@ -1,0 +1,176 @@
+<section class="audit-form-section">
+  <div class="container">
+    <div class="form-intro">
+      <h2>Demander un audit personnalisé</h2>
+      <p>Remplissez ce formulaire et nos experts vous recontacteront sous 24h</p>
+    </div>
+
+    <div *ngIf="submitSuccess" class="alert alert-success">
+      <i class="fas fa-check-circle"></i>
+      Votre demande d'audit a été envoyée avec succès ! Nous vous contacterons dans les plus brefs délais.
+    </div>
+
+    <div *ngIf="submitError" class="alert alert-error">
+      <i class="fas fa-exclamation-circle"></i>
+      {{ errorMessage }}
+    </div>
+
+    <form [formGroup]="auditForm" (ngSubmit)="onSubmit()" class="audit-form">
+      <div class="form-section">
+        <h3>Vos informations</h3>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="nom">Nom <span class="required">*</span></label>
+            <input 
+              type="text" 
+              id="nom" 
+              formControlName="nom"
+              [class.error]="hasError('nom')"
+              placeholder="Votre nom">
+            <span class="error-message" *ngIf="hasError('nom')">
+              {{ getErrorMessage('nom') }}
+            </span>
+          </div>
+
+          <div class="form-group">
+            <label for="prenom">Prénom <span class="required">*</span></label>
+            <input 
+              type="text" 
+              id="prenom" 
+              formControlName="prenom"
+              [class.error]="hasError('prenom')"
+              placeholder="Votre prénom">
+            <span class="error-message" *ngIf="hasError('prenom')">
+              {{ getErrorMessage('prenom') }}
+            </span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="societe">Société <span class="required">*</span></label>
+          <input 
+            type="text" 
+            id="societe" 
+            formControlName="societe"
+            [class.error]="hasError('societe')"
+            placeholder="Nom de votre société">
+          <span class="error-message" *ngIf="hasError('societe')">
+            {{ getErrorMessage('societe') }}
+          </span>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="telephone">Téléphone <span class="required">*</span></label>
+            <input 
+              type="tel" 
+              id="telephone" 
+              formControlName="telephone"
+              [class.error]="hasError('telephone')"
+              placeholder="+216 XX XXX XXX">
+            <span class="error-message" *ngIf="hasError('telephone')">
+              {{ getErrorMessage('telephone') }}
+            </span>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email <span class="required">*</span></label>
+            <input 
+              type="email" 
+              id="email" 
+              formControlName="email"
+              [class.error]="hasError('email')"
+              placeholder="votre@email.com">
+            <span class="error-message" *ngIf="hasError('email')">
+              {{ getErrorMessage('email') }}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <h3>Votre entreprise</h3>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="secteurActivite">Secteur d'activité <span class="required">*</span></label>
+            <select 
+              id="secteurActivite" 
+              formControlName="secteurActivite"
+              [class.error]="hasError('secteurActivite')">
+              <option value="">Sélectionnez un secteur</option>
+              <option *ngFor="let secteur of secteurs" [value]="secteur">
+                {{ secteur }}
+              </option>
+            </select>
+            <span class="error-message" *ngIf="hasError('secteurActivite')">
+              {{ getErrorMessage('secteurActivite') }}
+            </span>
+          </div>
+
+          <div class="form-group">
+            <label for="nombreEmployes">Nombre d'employés</label>
+            <input 
+              type="number" 
+              id="nombreEmployes" 
+              formControlName="nombreEmployes"
+              placeholder="Ex: 50"
+              min="0">
+          </div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <h3>Types d'assurance souhaités <span class="required">*</span></h3>
+        <p class="section-description">Sélectionnez toutes les assurances qui vous intéressent</p>
+        
+        <div class="checkbox-grid">
+          <div class="checkbox-item" *ngFor="let type of typesAssurance">
+            <label>
+              <input 
+                type="checkbox" 
+                [value]="type.value"
+                (change)="onCheckboxChange($event)">
+              <span class="checkbox-label">{{ type.label }}</span>
+            </label>
+          </div>
+        </div>
+        <span class="error-message" *ngIf="hasError('typeAssurance') && auditForm.get('typeAssurance')?.touched">
+          Veuillez sélectionner au moins un type d'assurance
+        </span>
+      </div>
+
+      <div class="form-section">
+        <h3>Message complémentaire</h3>
+        <div class="form-group">
+          <label for="messageComplementaire">Précisez vos besoins ou questions</label>
+          <textarea 
+            id="messageComplementaire" 
+            formControlName="messageComplementaire"
+            rows="5"
+            placeholder="Décrivez vos besoins spécifiques, vos attentes ou posez vos questions..."></textarea>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button 
+          type="submit" 
+          class="btn btn-primary btn-large"
+          [disabled]="isSubmitting">
+          <span *ngIf="!isSubmitting">
+            <i class="fas fa-paper-plane"></i> Demander mon audit gratuit
+          </span>
+          <span *ngIf="isSubmitting">
+            <i class="fas fa-spinner fa-spin"></i> Envoi en cours...
+          </span>
+        </button>
+      </div>
+
+      <p class="form-note">
+        <i class="fas fa-lock"></i>
+        Vos données sont confidentielles et ne seront jamais partagées avec des tiers.
+      </p>
+    </form>
+  </div>
+</section>

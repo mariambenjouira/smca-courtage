@@ -1,0 +1,45 @@
+<div class="admin-layout">
+  <app-admin-sidebar></app-admin-sidebar>
+  
+  <div class="admin-main">
+    <app-admin-header></app-admin-header>
+    
+    <div class="admin-content">
+      <div class="settings-container">
+        <!-- Header -->
+        <div class="page-header">
+          <div>
+            <h1>Paramètres</h1>
+            <p class="subtitle">Gérez vos préférences et votre profil</p>
+          </div>
+        </div>
+
+        <!-- Settings Layout -->
+        <div class="settings-layout">
+          <!-- Sidebar Navigation -->
+          <aside class="settings-sidebar">
+            <nav class="settings-nav">
+              <button 
+                *ngFor="let tab of tabs"
+                [class.active]="activeTab === tab.id"
+                (click)="setActiveTab(tab.id)"
+                class="nav-item">
+                <i [class]="tab.icon"></i>
+                <span>{{ tab.label }}</span>
+                <i class="fas fa-chevron-right"></i>
+              </button>
+            </nav>
+          </aside>
+
+          <!-- Content Area -->
+          <main class="settings-content">
+            <app-profile-settings *ngIf="activeTab === 'profile'"></app-profile-settings>
+            <app-security-settings *ngIf="activeTab === 'security'"></app-security-settings>
+            <app-appearance-settings *ngIf="activeTab === 'appearance'"></app-appearance-settings>
+            <app-notification-settings *ngIf="activeTab === 'notifications'"></app-notification-settings>
+          </main>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

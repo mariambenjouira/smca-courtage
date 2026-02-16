@@ -1,0 +1,53 @@
+.mission-section {
+  padding: 4rem 0;
+  background: #f8f9fa;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.mission-content {
+  text-align: center;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.mission-content h2 {
+  font-size: 2rem;
+  color: #003d82;
+  margin-bottom: 1rem;
+}
+
+.mission-content h3 {
+  font-size: 1.5rem;
+  color: #333;
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+}
+
+.mission-content p {
+  font-size: 1.125rem;
+  line-height: 1.8;
+  color: #666;
+}
+
+@media (max-width: 768px) {
+  .mission-section {
+    padding: 3rem 0;
+  }
+
+  .mission-content h2 {
+    font-size: 1.75rem;
+  }
+
+  .mission-content h3 {
+    font-size: 1.25rem;
+  }
+
+  .mission-content p {
+    font-size: 1rem;
+  }
+}

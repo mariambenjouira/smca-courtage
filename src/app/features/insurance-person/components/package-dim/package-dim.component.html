@@ -1,0 +1,57 @@
+<section class="package-dim-section" id="package-dim">
+  <div class="container">
+    <div class="section-intro">
+      <div class="icon-badge">
+        <i class="fas fa-heart"></i>
+      </div>
+      <h2>{{ packageDetails.title }}</h2>
+      <p class="subtitle">{{ packageDetails.subtitle }}</p>
+      <p class="description">{{ packageDetails.description }}</p>
+    </div>
+
+    <div class="guarantees-grid">
+      <div class="guarantee-card" *ngFor="let guarantee of packageDetails.guarantees">
+        <div class="card-header">
+          <div class="header-icon">
+            <i [class]="guarantee.icon"></i>
+          </div>
+          <h3>{{ guarantee.title }}</h3>
+        </div>
+        <p class="guarantee-desc">{{ guarantee.description }}</p>
+        <div class="guarantee-details">
+          <h4>Détails de la garantie :</h4>
+          <ul>
+            <li *ngFor="let detail of guarantee.details">
+              <i class="fas fa-check"></i>
+              {{ detail }}
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="contract-types">
+      <h3>Types de contrats disponibles</h3>
+      <div class="types-grid">
+        <div class="type-card" *ngFor="let contract of packageDetails.contractTypes">
+          <h4>{{ contract.type }}</h4>
+          <p>{{ contract.description }}</p>
+          <ul>
+            <li *ngFor="let benefit of contract.benefits">
+              <i class="fas fa-star"></i>
+              {{ benefit }}
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-box">
+      <i class="fas fa-info-circle"></i>
+      <p>
+        <strong>Formules modulables :</strong> Adaptez votre couverture selon vos besoins et votre budget. 
+        Nos conseillers vous accompagnent dans le choix des garanties optimales.
+      </p>
+    </div>
+  </div>
+</section>

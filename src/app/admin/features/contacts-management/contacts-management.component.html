@@ -1,0 +1,205 @@
+<div class="admin-layout">
+  <app-admin-sidebar></app-admin-sidebar>
+  
+  <div class="admin-main">
+    <app-admin-header></app-admin-header>
+    
+    <div class="admin-content">
+      <div class="contacts-container">
+        <!-- Header -->
+        <div class="page-header">
+          <div>
+            <h1>Gestion des Contacts</h1>
+            <p class="subtitle">Messages et demandes de contact</p>
+          </div>
+          <div class="header-actions">
+            <app-export-dropdown 
+              [dataCount]="filteredContacts.length" 
+              (export)="onExport($event)">
+            </app-export-dropdown>
+            <button class="btn-primary" (click)="loadContacts()">
+              <i class="fas fa-sync-alt"></i>
+              Actualiser
+            </button>
+          </div>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="stats-cards">
+          <div class="stat-card" [class.active]="statusFilter === 'all'" (click)="onStatusFilterChange('all')">
+            <div class="stat-icon" style="background: #667eea;">
+              <i class="fas fa-envelope"></i>
+            </div>
+            <div class="stat-content">
+              <span class="stat-label">Total</span>
+              <h3 class="stat-value">{{ stats.total }}</h3>
+            </div>
+          </div>
+
+          <div class="stat-card" [class.active]="statusFilter === 'nouveau'" (click)="onStatusFilterChange('nouveau')">
+            <div class="stat-icon" style="background: #f093fb;">
+              <i class="fas fa-star"></i>
+            </div>
+            <div class="stat-content">
+              <span class="stat-label">Nouveaux</span>
+              <h3 class="stat-value">{{ stats.nouveau }}</h3>
+            </div>
+          </div>
+
+          <div class="stat-card" [class.active]="statusFilter === 'en_cours'" (click)="onStatusFilterChange('en_cours')">
+            <div class="stat-icon" style="background: #4facfe;">
+              <i class="fas fa-clock"></i>
+            </div>
+            <div class="stat-content">
+              <span class="stat-label">En cours</span>
+              <h3 class="stat-value">{{ stats.en_cours }}</h3>
+            </div>
+          </div>
+
+          <div class="stat-card" [class.active]="statusFilter === 'traite'" (click)="onStatusFilterChange('traite')">
+            <div class="stat-icon" style="background: #28a745;">
+              <i class="fas fa-check-circle"></i>
+            </div>
+            <div class="stat-content">
+              <span class="stat-label">Traités</span>
+              <h3 class="stat-value">{{ stats.traite }}</h3>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="filters-section">
+          <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input 
+              type="text" 
+              placeholder="Rechercher par nom, email, société..."
+              [value]="searchTerm"
+              (input)="onSearchChange($any($event.target).value)">
+          </div>
+
+          <div class="filter-group">
+            <select (change)="onPriorityFilterChange($any($event.target).value)" [value]="priorityFilter">
+              <option value="all">Toutes les priorités</option>
+              <option value="urgente">Urgente</option>
+              <option value="haute">Haute</option>
+              <option value="normale">Normale</option>
+              <option value="basse">Basse</option>
+            </select>
+
+            <select (change)="onTypeFilterChange($any($event.target).value)" [value]="typeFilter">
+              <option value="all">Tous les types</option>
+              <option value="Assurance Automobile">Assurance Automobile</option>
+              <option value="Assurance Multirisques">Assurance Multirisques</option>
+              <option value="Package DIM">Package DIM</option>
+              <option value="Assurance Transport">Assurance Transport</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Loading State -->
+        <div *ngIf="isLoading" class="loading-state">
+          <i class="fas fa-spinner fa-spin"></i>
+          <p>Chargement des contacts...</p>
+        </div>
+
+        <!-- Empty State -->
+        <div *ngIf="!isLoading && filteredContacts.length === 0" class="empty-state">
+          <i class="fas fa-inbox"></i>
+          <h3>Aucun contact trouvé</h3>
+          <p>Aucun contact ne correspond à vos critères de recherche.</p>
+        </div>
+
+        <!-- Contacts Table -->
+        <div *ngIf="!isLoading && filteredContacts.length > 0" class="contacts-table-wrapper">
+          <table class="contacts-table">
+            <thead>
+              <tr>
+                <th>Contact</th>
+                <th>Société</th>
+                <th>Type d'assurance</th>
+                <th>Priorité</th>
+                <th>Statut</th>
+                <th>Date</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let contact of filteredContacts" [class]="'priority-' + contact.priority">
+                <td>
+                  <div class="contact-info">
+                    <div class="contact-avatar">
+                      <i class="fas fa-user"></i>
+                    </div>
+                    <div>
+                      <strong>{{ contact.nom }}</strong>
+                      <div class="contact-meta">
+                        <i class="fas fa-envelope"></i>
+                        {{ contact.email }}
+                      </div>
+                      <div class="contact-meta">
+                        <i class="fas fa-phone"></i>
+                        {{ contact.telephone }}
+                      </div>
+                    </div>
+                  </div>
+                </td>
+                <td>
+                  <span *ngIf="contact.societe">{{ contact.societe }}</span>
+                  <span *ngIf="!contact.societe" class="text-muted">-</span>
+                </td>
+                <td>
+                  <span class="type-badge">{{ contact.typeAssurance }}</span>
+                </td>
+                <td>
+                  <span [class]="'priority-badge ' + getPriorityClass(contact.priority)">
+                    {{ getPriorityLabel(contact.priority) }}
+                  </span>
+                </td>
+                <td>
+                  <select 
+                    [value]="contact.status" 
+                    (change)="changeStatus(contact.id, $any($event.target).value)"
+                    [class]="'status-select ' + getStatusClass(contact.status)">
+                    <option value="nouveau">Nouveau</option>
+                    <option value="en_cours">En cours</option>
+                    <option value="traite">Traité</option>
+                    <option value="archive">Archivé</option>
+                  </select>
+                </td>
+                <td>
+                  <span class="date-text">{{ getTimeAgo(contact.createdAt) }}</span>
+                </td>
+                <td>
+                  <div class="action-buttons">
+                    <button 
+                      class="btn-icon btn-view" 
+                      (click)="viewDetails(contact)"
+                      title="Voir les détails">
+                      <i class="fas fa-eye"></i>
+                    </button>
+                    <button 
+                      class="btn-icon btn-delete" 
+                      (click)="deleteContact(contact.id)"
+                      title="Supprimer">
+                      <i class="fas fa-trash"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Détails -->
+<app-contact-details-modal
+  *ngIf="showModal && selectedContact"
+  [contact]="selectedContact"
+  (close)="closeModal()"
+  (statusChanged)="changeStatus($event.id, $event.status)"
+  (deleted)="deleteContact($event)">
+</app-contact-details-modal>

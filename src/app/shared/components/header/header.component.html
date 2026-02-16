@@ -1,0 +1,51 @@
+
+<header [class.scrolled]="isScrolled">
+  <nav class="navbar">
+    <div class="container">
+      <div class="navbar-content">
+        <!-- Logo -->
+        <a routerLink="/" class="logo">
+          <img src="assets/images/logo/smca-logo.png" alt="SMCA Courtage">
+          <span class="logo-text">SMCA</span>
+        </a>
+
+        <!-- Desktop Menu -->
+        <ul class="nav-menu desktop-menu">
+          <li *ngFor="let item of menuItems">
+            <a [routerLink]="item.route" routerLinkActive="active" [routerLinkActiveOptions]="{exact: item.route === '/'}">
+              {{ item.label }}
+            </a>
+          </li>
+        </ul>
+
+        <!-- CTA Button -->
+        <div class="nav-cta desktop-only">
+          <a routerLink="/contact" class="btn btn-primary">Demander un devis</a>
+        </div>
+
+        <!-- Mobile Menu Toggle -->
+        <button class="mobile-menu-toggle" (click)="toggleMobileMenu()" [class.active]="isMobileMenuOpen">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div class="mobile-menu" [class.active]="isMobileMenuOpen">
+        <ul class="nav-menu-mobile">
+          <li *ngFor="let item of menuItems">
+            <a [routerLink]="item.route" (click)="closeMobileMenu()" routerLinkActive="active" [routerLinkActiveOptions]="{exact: item.route === '/'}">
+              {{ item.label }}
+            </a>
+          </li>
+          <li>
+            <a routerLink="/contact" class="btn btn-primary btn-block" (click)="closeMobileMenu()">
+              Demander un devis
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>

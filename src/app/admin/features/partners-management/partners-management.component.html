@@ -1,0 +1,122 @@
+<div class="admin-layout">
+  <app-admin-sidebar></app-admin-sidebar>
+  
+  <div class="admin-main">
+    <app-admin-header></app-admin-header>
+    
+    <div class="admin-content">
+      <div class="partners-container">
+        <!-- Header -->
+        <div class="page-header">
+          <div>
+            <h1>Gestion des Partenaires</h1>
+            <p class="subtitle">Gérez vos compagnies d'assurance partenaires</p>
+          </div>
+          <div class="header-actions">
+            <button class="btn-secondary" (click)="exportToCSV()">
+              <i class="fas fa-download"></i>
+              Exporter
+            </button>
+            <button class="btn-primary" (click)="openAddModal()">
+              <i class="fas fa-plus"></i>
+              Ajouter un partenaire
+            </button>
+          </div>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="stats-cards">
+          <div class="stat-card" [class.active]="statusFilter === 'all'" (click)="onStatusFilterChange('all')">
+            <div class="stat-icon" style="background: #667eea;">
+              <i class="fas fa-handshake"></i>
+            </div>
+            <div class="stat-content">
+              <span class="stat-label">Total</span>
+              <h3 class="stat-value">{{ stats.total }}</h3>
+            </div>
+          </div>
+
+          <div class="stat-card" [class.active]="statusFilter === 'active'" (click)="onStatusFilterChange('active')">
+            <div class="stat-icon" style="background: #28a745;">
+              <i class="fas fa-check-circle"></i>
+            </div>
+            <div class="stat-content">
+              <span class="stat-label">Actifs</span>
+              <h3 class="stat-value">{{ stats.active }}</h3>
+            </div>
+          </div>
+
+          <div class="stat-card" [class.active]="statusFilter === 'inactive'" (click)="onStatusFilterChange('inactive')">
+            <div class="stat-icon" style="background: #dc3545;">
+              <i class="fas fa-times-circle"></i>
+            </div>
+            <div class="stat-content">
+              <span class="stat-label">Inactifs</span>
+              <h3 class="stat-value">{{ stats.inactive }}</h3>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="filters-section">
+          <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input 
+              type="text" 
+              placeholder="Rechercher par nom, type, description..."
+              [value]="searchTerm"
+              (input)="onSearchChange($any($event.target).value)">
+          </div>
+
+          <div class="filter-group">
+            <select (change)="onTypeFilterChange($any($event.target).value)" [value]="typeFilter">
+              <option value="all">Tous les types</option>
+              <option *ngFor="let type of partnerTypes" [value]="type">{{ type }}</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Loading State -->
+        <div *ngIf="isLoading" class="loading-state">
+          <i class="fas fa-spinner fa-spin"></i>
+          <p>Chargement des partenaires...</p>
+        </div>
+
+        <!-- Empty State -->
+        <div *ngIf="!isLoading && filteredPartners.length === 0" class="empty-state">
+          <i class="fas fa-handshake"></i>
+          <h3>Aucun partenaire trouvé</h3>
+          <p>Commencez par ajouter votre premier partenaire.</p>
+          <button class="btn-primary" (click)="openAddModal()">
+            <i class="fas fa-plus"></i>
+            Ajouter un partenaire
+          </button>
+        </div>
+
+        <!-- Partners Grid -->
+        <div *ngIf="!isLoading && filteredPartners.length > 0" class="partners-grid">
+          <app-partner-card
+            *ngFor="let partner of filteredPartners; let first = first; let last = last"
+            [partner]="partner"
+            [isFirst]="first"
+            [isLast]="last"
+            (edit)="openEditModal($event)"
+            (delete)="deletePartner($event)"
+            (toggleStatus)="togglePartnerStatus($event)"
+            (moveUp)="movePartner($event, 'up')"
+            (moveDown)="movePartner($event, 'down')">
+          </app-partner-card>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Form -->
+<app-partner-form-modal
+  *ngIf="showModal"
+  [partner]="selectedPartner"
+  [isEditMode]="isEditMode"
+  (close)="closeModal()"
+  (saved)="onPartnerSaved()">
+</app-partner-form-modal>

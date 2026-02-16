@@ -1,0 +1,12 @@
+<div class="spinner-container" [class.overlay]="overlay">
+  <div class="spinner-wrapper">
+    <div 
+      class="spinner"
+      [class.spinner-small]="size === 'small'"
+      [class.spinner-medium]="size === 'medium'"
+      [class.spinner-large]="size === 'large'"
+      [style.border-top-color]="color">
+    </div>
+    <p *ngIf="message" class="spinner-message">{{ message }}</p>
+  </div>
+</div>

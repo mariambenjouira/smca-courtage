@@ -1,0 +1,277 @@
+.legal-page {
+  min-height: 100vh;
+}
+
+.page-header {
+  padding: 3rem 0 2rem;
+  background: linear-gradient(135deg, #003d82 0%, #0051a8 100%);
+  color: #ffffff;
+  text-align: center;
+  margin-top: 80px;
+}
+
+.page-header h1 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.page-header p {
+  font-size: 1.125rem;
+  opacity: 0.9;
+}
+
+/* Contenu légal */
+.legal-content {
+  padding: 4rem 0;
+  background: #f8f9fa;
+}
+
+.content-wrapper {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+/* Sidebar */
+.sidebar {
+  position: relative;
+}
+
+.sidebar-sticky {
+  position: sticky;
+  top: 100px;
+  background: #ffffff;
+  padding: 2rem;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+.sidebar-sticky h3 {
+  font-size: 1.25rem;
+  color: #003d82;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid #e0e0e0;
+}
+
+.legal-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  color: #666;
+  text-decoration: none;
+  border-radius: 5px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+.nav-item:hover {
+  background: #f0f7ff;
+  color: #003d82;
+  transform: translateX(5px);
+}
+
+.nav-item i {
+  color: #003d82;
+  flex-shrink: 0;
+}
+
+/* Contenu principal */
+.main-content {
+  background: #ffffff;
+  padding: 3rem;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+.legal-section {
+  margin-bottom: 4rem;
+  scroll-margin-top: 100px;
+}
+
+.legal-section:last-child {
+  margin-bottom: 0;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 3px solid #003d82;
+}
+
+.section-header i {
+  font-size: 1.75rem;
+  color: #003d82;
+}
+
+.section-header h2 {
+  font-size: 1.75rem;
+  color: #003d82;
+  margin: 0;
+}
+
+.section-content {
+  color: #333;
+  line-height: 1.8;
+}
+
+.section-content p {
+  margin-bottom: 1.5rem;
+  font-size: 1rem;
+}
+
+.section-content strong {
+  color: #003d82;
+  font-weight: 600;
+}
+
+.section-content a {
+  color: #003d82;
+  text-decoration: underline;
+  transition: color 0.3s ease;
+}
+
+.section-content a:hover {
+  color: #002a5c;
+}
+
+.section-content h3 {
+  font-size: 1.25rem;
+  color: #003d82;
+  margin: 2rem 0 1rem 0;
+  font-weight: 600;
+}
+
+.section-content ul {
+  margin: 1.5rem 0;
+  padding-left: 2rem;
+}
+
+.section-content ul li {
+  margin-bottom: 0.75rem;
+  color: #666;
+  line-height: 1.6;
+}
+
+/* Boxes d'information */
+.info-box {
+  background: #e3f2fd;
+  border-left: 4px solid #003d82;
+  padding: 1.5rem;
+  border-radius: 8px;
+  margin: 2rem 0;
+}
+
+.info-box i {
+  color: #003d82;
+  font-size: 1.25rem;
+  margin-right: 1rem;
+  vertical-align: middle;
+}
+
+.info-box p {
+  display: inline;
+  margin: 0;
+  color: #333;
+  line-height: 1.6;
+}
+
+.warning-box {
+  background: #fff3cd;
+  border-left: 4px solid #ffc107;
+  padding: 1.5rem;
+  border-radius: 8px;
+  margin: 2rem 0;
+}
+
+.warning-box i {
+  color: #ffc107;
+  font-size: 1.25rem;
+  margin-right: 1rem;
+  vertical-align: middle;
+}
+
+.warning-box p {
+  display: inline;
+  margin: 0;
+  color: #333;
+  line-height: 1.6;
+}
+
+/* Date de mise à jour */
+.update-info {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 2px solid #e0e0e0;
+  text-align: center;
+}
+
+.update-info p {
+  color: #999;
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .content-wrapper {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    order: -1;
+  }
+
+  .sidebar-sticky {
+    position: static;
+  }
+
+  .legal-nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .nav-item {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .page-header h1 {
+    font-size: 2rem;
+  }
+
+  .main-content {
+    padding: 2rem 1.5rem;
+  }
+
+  .section-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .section-header i {
+    font-size: 1.5rem;
+  }
+
+  .section-header h2 {
+    font-size: 1.5rem;
+  }
+
+  .legal-nav {
+    flex-direction: column;
+  }
+}

@@ -1,0 +1,49 @@
+<section class="individual-accidents-section" id="individual-accidents">
+  <div class="container">
+    <div class="section-intro">
+      <div class="icon-badge">
+        <i class="fas fa-user-shield"></i>
+      </div>
+      <h2>{{ coverageDetails.title }}</h2>
+      <p class="subtitle">{{ coverageDetails.subtitle }}</p>
+      <p class="description">{{ coverageDetails.description }}</p>
+    </div>
+
+    <div class="indemnities-grid">
+      <div class="indemnity-card" *ngFor="let indemnity of coverageDetails.indemnities">
+        <div class="card-icon">
+          <i [class]="indemnity.icon"></i>
+        </div>
+        <h3>{{ indemnity.title }}</h3>
+        <p class="indemnity-desc">{{ indemnity.description }}</p>
+        <p class="indemnity-amount">{{ indemnity.amount }}</p>
+        <ul class="features-list">
+          <li *ngFor="let feature of indemnity.features">
+            <i class="fas fa-check-circle"></i>
+            {{ feature }}
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="coverage-section">
+      <h3>{{ coverageDetails.coverage.title }}</h3>
+      <div class="coverage-grid">
+        <div class="coverage-item" *ngFor="let item of coverageDetails.coverage.items">
+          <i class="fas fa-shield-alt"></i>
+          <span>{{ item }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="benefits-highlight">
+      <h3>Points forts</h3>
+      <div class="benefits-list">
+        <div class="benefit-badge" *ngFor="let benefit of coverageDetails.benefits">
+          <i class="fas fa-star"></i>
+          {{ benefit }}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

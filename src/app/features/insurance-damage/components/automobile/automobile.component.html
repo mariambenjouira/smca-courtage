@@ -1,0 +1,36 @@
+<section class="automobile-section" id="automobile">
+  <div class="container">
+    <div class="section-intro">
+      <div class="icon-badge">
+        <i class="fas fa-car"></i>
+      </div>
+      <h2>Assurance Automobile</h2>
+      <p class="subtitle">Protection complète pour votre véhicule ou votre flotte</p>
+    </div>
+
+    <div class="content-grid">
+      <div class="coverage-cards">
+        <div class="coverage-card" *ngFor="let coverage of coverages">
+          <div class="card-icon">
+            <i [class]="coverage.icon"></i>
+          </div>
+          <h3>{{ coverage.title }}</h3>
+          <p>{{ coverage.description }}</p>
+        </div>
+      </div>
+
+      <div class="features-list">
+        <h3>Nos garanties incluent :</h3>
+        <ul>
+          <li *ngFor="let feature of features">
+            <i class="fas fa-check-circle"></i>
+            <span>{{ feature }}</span>
+          </li>
+        </ul>
+        <a routerLink="/contact" class="btn btn-outline">
+          Demander un devis <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

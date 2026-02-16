@@ -1,0 +1,74 @@
+<footer class="footer">
+  <div class="footer-main">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- À propos -->
+        <div class="footer-col">
+          <h3>SMCA Courtage</h3>
+          <p>
+            Courtier conseil en assurances avec 27 ans d'expérience au service de votre protection et de votre performance.
+          </p>
+          <div class="social-links">
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          </div>
+        </div>
+
+        <!-- Liens Rapides -->
+        <div class="footer-col">
+          <h4>Liens Rapides</h4>
+          <ul>
+            <li *ngFor="let link of quickLinks">
+              <a [routerLink]="link.route">{{ link.label }}</a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Services -->
+        <div class="footer-col">
+          <h4>Nos Services</h4>
+          <ul>
+            <li *ngFor="let service of services">
+              <a [routerLink]="service.route">{{ service.label }}</a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul class="contact-info">
+            <li>
+              <i class="fas fa-map-marker-alt"></i>
+              <span>Adresse à définir, Tunis, Tunisie</span>
+            </li>
+            <li>
+              <i class="fas fa-phone"></i>
+              <span>+216 XX XXX XXX</span>
+            </li>
+            <li>
+              <i class="fas fa-envelope"></i>
+              <span>contact@smca-courtage.tn</span>
+            </li>
+            <li>
+              <i class="fas fa-clock"></i>
+              <span>Lun - Ven: 8h30 - 17h30</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="container">
+      <div class="footer-bottom-content">
+        <p>&copy; {{ currentYear }} SMCA Courtage. Tous droits réservés.</p>
+        <p>
+          Développé avec <span class="heart">❤</span> par votre équipe
+        </p>
+      </div>
+    </div>
+  </div>
+</footer>

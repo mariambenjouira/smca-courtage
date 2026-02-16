@@ -1,0 +1,38 @@
+<div class="export-dropdown" (clickOutside)="closeDropdown()">
+  <button class="btn-export" (click)="toggleDropdown()">
+    <i class="fas fa-download"></i>
+    Exporter
+    <span class="badge" *ngIf="dataCount > 0">{{ dataCount }}</span>
+    <i class="fas fa-chevron-down"></i>
+  </button>
+
+  <div class="dropdown-menu" *ngIf="showDropdown">
+    <div class="dropdown-header">
+      Choisir le format d'export
+    </div>
+    
+    <button class="dropdown-item" (click)="onExport('csv')">
+      <i class="fas fa-file-csv"></i>
+      <div>
+        <strong>CSV</strong>
+        <span>Format tableur compatible Excel</span>
+      </div>
+    </button>
+
+    <button class="dropdown-item" (click)="onExport('json')">
+      <i class="fas fa-file-code"></i>
+      <div>
+        <strong>JSON</strong>
+        <span>Format de données structuré</span>
+      </div>
+    </button>
+
+    <button class="dropdown-item" disabled>
+      <i class="fas fa-file-excel"></i>
+      <div>
+        <strong>Excel</strong>
+        <span>Bientôt disponible</span>
+      </div>
+    </button>
+  </div>
+</div>

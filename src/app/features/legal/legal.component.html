@@ -1,0 +1,252 @@
+<div class="legal-page">
+  <app-breadcrumb></app-breadcrumb>
+  
+  <section class="page-header">
+    <div class="container">
+      <h1>Mentions Légales</h1>
+      <p>Informations légales et politique de confidentialité</p>
+    </div>
+  </section>
+
+  <div class="legal-content">
+    <div class="container">
+      <div class="content-wrapper">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+          <div class="sidebar-sticky">
+            <h3>Sommaire</h3>
+            <nav class="legal-nav">
+              <a *ngFor="let section of sections" 
+                 (click)="scrollToSection(section.id)"
+                 class="nav-item">
+                <i [class]="section.icon"></i>
+                {{ section.title }}
+              </a>
+            </nav>
+          </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+          
+          <!-- Section 1: Éditeur -->
+          <section id="editeur" class="legal-section">
+            <div class="section-header">
+              <i class="fas fa-building"></i>
+              <h2>1. Éditeur du site</h2>
+            </div>
+            <div class="section-content">
+              <p><strong>Raison sociale :</strong> {{ legalInfo.companyName }}</p>
+              <p><strong>Adresse :</strong> {{ legalInfo.address }}</p>
+              <p><strong>Téléphone :</strong> {{ legalInfo.phone }}</p>
+              <p><strong>Email :</strong> <a [href]="'mailto:' + legalInfo.email">{{ legalInfo.email }}</a></p>
+              <p><strong>{{ legalInfo.agrementNumber }}</strong></p>
+              <p><strong>{{ legalInfo.registrationNumber }}</strong></p>
+              <p><strong>{{ legalInfo.taxNumber }}</strong></p>
+              <p><strong>{{ legalInfo.director }}</strong></p>
+              
+              <div class="info-box">
+                <i class="fas fa-info-circle"></i>
+                <p>
+                  SMCA est un cabinet de courtage en assurance agréé par les autorités compétentes 
+                  et soumis au contrôle de l'Autorité de Contrôle des Assurances et de la Prévoyance Sociale (ACAPS).
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Section 2: Hébergement -->
+          <section id="hebergement" class="legal-section">
+            <div class="section-header">
+              <i class="fas fa-server"></i>
+              <h2>2. Hébergement</h2>
+            </div>
+            <div class="section-content">
+              <p><strong>Hébergeur :</strong> [Nom de l'hébergeur]</p>
+              <p><strong>Adresse :</strong> [Adresse de l'hébergeur]</p>
+              <p><strong>Téléphone :</strong> [Téléphone de l'hébergeur]</p>
+              <p><strong>Site web :</strong> <a href="#" target="_blank">[URL de l'hébergeur]</a></p>
+            </div>
+          </section>
+
+          <!-- Section 3: Propriété intellectuelle -->
+          <section id="propriete" class="legal-section">
+            <div class="section-header">
+              <i class="fas fa-copyright"></i>
+              <h2>3. Propriété intellectuelle</h2>
+            </div>
+            <div class="section-content">
+              <p>
+                L'ensemble de ce site (structure générale, textes, images, sons et vidéos) 
+                est la propriété exclusive de SMCA ou de ses partenaires.
+              </p>
+              <p>
+                Toute reproduction, représentation, modification, publication, adaptation de tout ou partie 
+                des éléments du site, quel que soit le moyen ou le procédé utilisé, est interdite, 
+                sauf autorisation écrite préalable de SMCA.
+              </p>
+              <p>
+                Toute exploitation non autorisée du site ou de l'un quelconque des éléments qu'il contient 
+                sera considérée comme constitutive d'une contrefaçon et poursuivie conformément aux 
+                dispositions des articles L.335-2 et suivants du Code de Propriété Intellectuelle.
+              </p>
+              
+              <div class="warning-box">
+                <i class="fas fa-exclamation-triangle"></i>
+                <p>
+                  Les marques et logos reproduits sur ce site sont déposés par les sociétés qui en sont propriétaires.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Section 4: Données personnelles -->
+          <section id="donnees" class="legal-section">
+            <div class="section-header">
+              <i class="fas fa-shield-alt"></i>
+              <h2>4. Protection des données personnelles</h2>
+            </div>
+            <div class="section-content">
+              <h3>4.1 Collecte des données</h3>
+              <p>
+                Conformément à la loi tunisienne n° 2004-63 du 27 juillet 2004 relative à la protection 
+                des données à caractère personnel, vous disposez d'un droit d'accès, de modification, 
+                de rectification et de suppression des données vous concernant.
+              </p>
+              
+              <h3>4.2 Finalité de la collecte</h3>
+              <p>Les informations collectées via nos formulaires sont utilisées pour :</p>
+              <ul>
+                <li>Répondre à vos demandes de contact</li>
+                <li>Établir des devis personnalisés</li>
+                <li>Gérer vos contrats d'assurance</li>
+                <li>Vous informer de nos offres et services (avec votre consentement)</li>
+              </ul>
+
+              <h3>4.3 Durée de conservation</h3>
+              <p>
+                Vos données sont conservées pendant la durée nécessaire aux finalités pour lesquelles 
+                elles ont été collectées, et conformément aux obligations légales en vigueur.
+              </p>
+
+              <h3>4.4 Sécurité</h3>
+              <p>
+                SMCA met en œuvre toutes les mesures techniques et organisationnelles appropriées 
+                afin de garantir la sécurité et la confidentialité de vos données.
+              </p>
+
+              <h3>4.5 Exercice de vos droits</h3>
+              <p>
+                Pour exercer vos droits, vous pouvez nous contacter à l'adresse : 
+                <a [href]="'mailto:' + legalInfo.email">{{ legalInfo.email }}</a>
+              </p>
+
+              <div class="info-box">
+                <i class="fas fa-lock"></i>
+                <p>
+                  Vos données ne sont jamais vendues, louées ou échangées avec des tiers 
+                  à des fins commerciales.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Section 5: Cookies -->
+          <section id="cookies" class="legal-section">
+            <div class="section-header">
+              <i class="fas fa-cookie-bite"></i>
+              <h2>5. Cookies</h2>
+            </div>
+            <div class="section-content">
+              <h3>5.1 Qu'est-ce qu'un cookie ?</h3>
+              <p>
+                Un cookie est un petit fichier texte déposé sur votre ordinateur lors de la visite 
+                d'un site web. Il permet de mémoriser des informations relatives à votre navigation.
+              </p>
+
+              <h3>5.2 Utilisation des cookies</h3>
+              <p>Notre site utilise des cookies pour :</p>
+              <ul>
+                <li>Améliorer votre expérience de navigation</li>
+                <li>Réaliser des statistiques de visites (Google Analytics)</li>
+                <li>Mémoriser vos préférences</li>
+              </ul>
+
+              <h3>5.3 Gestion des cookies</h3>
+              <p>
+                Vous pouvez à tout moment désactiver les cookies dans les paramètres de votre navigateur. 
+                Cependant, cela peut limiter certaines fonctionnalités du site.
+              </p>
+
+              <h3>5.4 Cookies tiers</h3>
+              <p>
+                Nous utilisons Google Analytics pour analyser l'audience du site. 
+                Ces cookies sont anonymes et ne permettent pas de vous identifier personnellement.
+              </p>
+            </div>
+          </section>
+
+          <!-- Section 6: Limitation de responsabilité -->
+          <section id="responsabilite" class="legal-section">
+            <div class="section-header">
+              <i class="fas fa-exclamation-triangle"></i>
+              <h2>6. Limitation de responsabilité</h2>
+            </div>
+            <div class="section-content">
+              <h3>6.1 Informations du site</h3>
+              <p>
+                Les informations contenues sur ce site sont aussi précises que possible. 
+                Toutefois, SMCA ne pourra être tenue responsable des omissions, des inexactitudes 
+                et des carences dans la mise à jour.
+              </p>
+
+              <h3>6.2 Disponibilité du site</h3>
+              <p>
+                SMCA ne pourra être tenue responsable des dommages résultant de l'indisponibilité 
+                temporaire du site pour des raisons de maintenance ou pour toute autre raison.
+              </p>
+
+              <h3>6.3 Liens hypertextes</h3>
+              <p>
+                Les liens hypertextes mis en place dans le cadre du présent site en direction d'autres 
+                ressources présentes sur le réseau Internet ne sauraient engager la responsabilité de SMCA.
+              </p>
+
+              <div class="warning-box">
+                <i class="fas fa-info-circle"></i>
+                <p>
+                  Les informations présentes sur ce site sont données à titre indicatif et ne constituent 
+                  pas un engagement contractuel. Seules les conditions générales des contrats d'assurance 
+                  font foi.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Section 7: Droit applicable -->
+          <section id="droit" class="legal-section">
+            <div class="section-header">
+              <i class="fas fa-gavel"></i>
+              <h2>7. Droit applicable</h2>
+            </div>
+            <div class="section-content">
+              <p>
+                Les présentes mentions légales sont régies par le droit tunisien.
+              </p>
+              <p>
+                En cas de litige et à défaut d'accord amiable, le litige sera porté devant 
+                les tribunaux tunisiens conformément aux règles de compétence en vigueur.
+              </p>
+            </div>
+          </section>
+
+          <!-- Date de mise à jour -->
+          <div class="update-info">
+            <p><em>Dernière mise à jour : {{ getCurrentDate() }}</em></p>
+          </div>
+
+        </main>
+      </div>
+    </div>
+  </div>
+</div>

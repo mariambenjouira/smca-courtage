@@ -1,0 +1,45 @@
+<div class="admin-layout">
+  <app-admin-sidebar></app-admin-sidebar>
+  
+  <div class="admin-main">
+    <app-admin-header></app-admin-header>
+    
+    <div class="admin-content">
+      <div class="content-container">
+        <!-- Header -->
+        <div class="page-header">
+          <div>
+            <h1>Gestion du Contenu</h1>
+            <p class="subtitle">Modifiez le contenu de votre site web</p>
+          </div>
+        </div>
+
+        <!-- Content Layout -->
+        <div class="content-layout">
+          <!-- Sidebar Navigation -->
+          <aside class="content-sidebar">
+            <nav class="content-nav">
+              <button 
+                *ngFor="let tab of tabs"
+                [class.active]="activeTab === tab.id"
+                (click)="setActiveTab(tab.id)"
+                class="nav-item">
+                <i [class]="tab.icon"></i>
+                <span>{{ tab.label }}</span>
+                <i class="fas fa-chevron-right"></i>
+              </button>
+            </nav>
+          </aside>
+
+          <!-- Content Area -->
+          <main class="content-main">
+            <app-home-content *ngIf="activeTab === 'home'"></app-home-content>
+            <app-about-content *ngIf="activeTab === 'about'"></app-about-content>
+            <app-services-content *ngIf="activeTab === 'services'"></app-services-content>
+            <app-seo-settings *ngIf="activeTab === 'seo'"></app-seo-settings>
+          </main>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

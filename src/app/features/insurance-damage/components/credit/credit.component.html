@@ -1,0 +1,61 @@
+<section class="credit-section" id="credit">
+  <div class="container">
+    <div class="section-intro">
+      <div class="icon-badge">
+        <i class="fas fa-credit-card"></i>
+      </div>
+      <h2>Assurance Crédit</h2>
+      <p class="subtitle">Protégez votre entreprise contre le risque d'impayés</p>
+      <p class="description">
+        L'assurance crédit vous protège contre l'insolvabilité de vos clients et garantit 
+        la sécurité de vos transactions commerciales, en France comme à l'international.
+      </p>
+    </div>
+
+    <div class="benefits-grid">
+      <div class="benefit-card" *ngFor="let benefit of benefits">
+        <div class="benefit-icon">
+          <i [class]="benefit.icon"></i>
+        </div>
+        <h3>{{ benefit.title }}</h3>
+        <p>{{ benefit.description }}</p>
+      </div>
+    </div>
+
+    <div class="details-section">
+      <div class="detail-block">
+        <h3>
+          <i class="fas fa-umbrella"></i>
+          Risques Couverts
+        </h3>
+        <ul>
+          <li *ngFor="let coverage of coverages">
+            <i class="fas fa-check-circle"></i>
+            {{ coverage }}
+          </li>
+        </ul>
+      </div>
+
+      <div class="detail-block">
+        <h3>
+          <i class="fas fa-star"></i>
+          Services Inclus
+        </h3>
+        <ul>
+          <li *ngFor="let feature of features">
+            <i class="fas fa-check-circle"></i>
+            {{ feature }}
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="cta-box">
+      <h3>Vous vendez à crédit ?</h3>
+      <p>Protégez votre chiffre d'affaires et sécurisez votre trésorerie</p>
+      <a routerLink="/contact" class="btn btn-primary">
+        Demander une étude personnalisée
+      </a>
+    </div>
+  </div>
+</section>

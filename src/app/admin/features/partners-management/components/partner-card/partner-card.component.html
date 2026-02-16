@@ -1,0 +1,76 @@
+<div class="partner-card" [class.inactive]="!partner.active">
+  <div class="card-header">
+    <div class="logo-container">
+      <img 
+        [src]="partner.logo" 
+        [alt]="partner.name"
+        (error)="$any($event.target).src='assets/images/partners/placeholder.png'">
+    </div>
+    <div class="status-badge" [class.active]="partner.active" [class.inactive]="!partner.active">
+      <i [class]="partner.active ? 'fas fa-check-circle' : 'fas fa-times-circle'"></i>
+      {{ partner.active ? 'Actif' : 'Inactif' }}
+    </div>
+  </div>
+
+  <div class="card-body">
+    <h3>{{ partner.name }}</h3>
+    <span class="type-badge">{{ partner.type }}</span>
+    <p class="description">{{ partner.description }}</p>
+    
+    <div class="card-meta" *ngIf="partner.website">
+      <i class="fas fa-globe"></i>
+      <a [href]="partner.website" target="_blank" rel="noopener">{{ partner.website }}</a>
+    </div>
+
+    <div class="card-meta">
+      <i class="fas fa-calendar"></i>
+      Ajouté le {{ formatDate(partner.createdAt) }}
+    </div>
+
+    <div class="card-meta" *ngIf="partner.updatedAt">
+      <i class="fas fa-clock"></i>
+      Modifié le {{ formatDate(partner.updatedAt) }}
+    </div>
+  </div>
+
+  <div class="card-footer">
+    <div class="order-buttons">
+      <button 
+        class="btn-order" 
+        (click)="onMoveUp()"
+        [disabled]="isFirst"
+        title="Déplacer vers le haut">
+        <i class="fas fa-chevron-up"></i>
+      </button>
+      <span class="order-number">#{{ partner.displayOrder }}</span>
+      <button 
+        class="btn-order" 
+        (click)="onMoveDown()"
+        [disabled]="isLast"
+        title="Déplacer vers le bas">
+        <i class="fas fa-chevron-down"></i>
+      </button>
+    </div>
+
+    <div class="action-buttons">
+      <button 
+        class="btn-icon btn-toggle" 
+        (click)="onToggleStatus()"
+        [title]="partner.active ? 'Désactiver' : 'Activer'">
+        <i [class]="partner.active ? 'fas fa-toggle-on' : 'fas fa-toggle-off'"></i>
+      </button>
+      <button 
+        class="btn-icon btn-edit" 
+        (click)="onEdit()"
+        title="Modifier">
+        <i class="fas fa-edit"></i>
+      </button>
+      <button 
+        class="btn-icon btn-delete" 
+        (click)="onDelete()"
+        title="Supprimer">
+        <i class="fas fa-trash"></i>
+      </button>
+    </div>
+  </div>
+</div>

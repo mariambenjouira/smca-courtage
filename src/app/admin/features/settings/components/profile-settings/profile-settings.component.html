@@ -1,0 +1,168 @@
+<div class="settings-section">
+  <div class="section-header">
+    <h2>Informations du profil</h2>
+    <p>Gérez vos informations personnelles</p>
+  </div>
+
+  <!-- Messages -->
+  <div *ngIf="successMessage" class="alert alert-success">
+    <i class="fas fa-check-circle"></i>
+    {{ successMessage }}
+  </div>
+
+  <div *ngIf="errorMessage" class="alert alert-error">
+    <i class="fas fa-exclamation-circle"></i>
+    {{ errorMessage }}
+  </div>
+
+  <form [formGroup]="profileForm" (ngSubmit)="onSubmit()">
+    <!-- Avatar Section -->
+    <div class="form-section">
+      <h3>Photo de profil</h3>
+      <div class="avatar-section">
+        <div class="avatar-preview">
+          <div class="avatar-circle" *ngIf="!avatarPreview">
+            <i class="fas fa-user"></i>
+          </div>
+          <img *ngIf="avatarPreview" [src]="avatarPreview" alt="Avatar">
+        </div>
+        <div class="avatar-actions">
+          <input 
+            type="file" 
+            accept="image/*" 
+            (change)="onFileSelected($event)"
+            #fileInput
+            style="display: none;">
+          <button type="button" class="btn-secondary" (click)="fileInput.click()">
+            <i class="fas fa-upload"></i>
+            Changer la photo
+          </button>
+          <button type="button" class="btn-text" (click)="removeAvatar()" *ngIf="avatarPreview">
+            <i class="fas fa-trash"></i>
+            Supprimer
+          </button>
+          <span class="hint">JPG, PNG ou GIF. Max 2MB.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Personal Information -->
+    <div class="form-section">
+      <h3>Informations personnelles</h3>
+      
+      <div class="form-row">
+        <div class="form-group">
+          <label for="name">
+            Nom complet
+            <span class="required">*</span>
+          </label>
+          <input 
+            type="text" 
+            id="name" 
+            formControlName="name"
+            [class.error]="hasError('name')"
+            placeholder="Votre nom complet">
+          <span class="error-message" *ngIf="hasError('name')">
+            {{ getErrorMessage('name') }}
+          </span>
+        </div>
+
+        <div class="form-group">
+          <label for="email">
+            Email
+            <span class="required">*</span>
+          </label>
+          <input 
+            type="email" 
+            id="email" 
+            formControlName="email"
+            [class.error]="hasError('email')"
+            placeholder="votre.email@example.com">
+          <span class="error-message" *ngIf="hasError('email')">
+            {{ getErrorMessage('email') }}
+          </span>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="role">
+            Rôle
+          </label>
+          <input 
+            type="text" 
+            id="role" 
+            formControlName="role"
+            readonly>
+        </div>
+
+        <div class="form-group">
+          <label for="phone">
+            Téléphone
+          </label>
+          <input 
+            type="tel" 
+            id="phone" 
+            formControlName="phone"
+            [class.error]="hasError('phone')"
+            placeholder="+216 XX XXX XXX">
+          <span class="error-message" *ngIf="hasError('phone')">
+            {{ getErrorMessage('phone') }}
+          </span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="bio">
+          Bio
+        </label>
+        <textarea 
+          id="bio" 
+          formControlName="bio"
+          rows="4"
+          placeholder="Parlez-nous un peu de vous..."></textarea>
+        <span class="helper-text">
+          {{ profileForm.get('bio')?.value?.length || 0 }}/500 caractères
+        </span>
+      </div>
+    </div>
+
+    <!-- Account Information -->
+    <div class="form-section">
+      <h3>Informations du compte</h3>
+      <div class="info-grid">
+        <div class="info-item">
+          <label>
+            <i class="fas fa-calendar"></i>
+            Membre depuis
+          </label>
+          <p>{{ currentUser?.createdAt | date:'dd MMMM yyyy' }}</p>
+        </div>
+        <div class="info-item" *ngIf="currentUser?.lastLogin">
+          <label>
+            <i class="fas fa-clock"></i>
+            Dernière connexion
+          </label>
+          <p>{{ currentUser?.lastLogin | date:'dd/MM/yyyy HH:mm' }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="form-actions">
+      <button type="button" class="btn-secondary" [disabled]="isSubmitting">
+        Annuler
+      </button>
+      <button type="submit" class="btn-primary" [disabled]="isSubmitting || profileForm.invalid">
+        <span *ngIf="!isSubmitting">
+          <i class="fas fa-save"></i>
+          Enregistrer les modifications
+        </span>
+        <span *ngIf="isSubmitting">
+          <i class="fas fa-spinner fa-spin"></i>
+          Enregistrement...
+        </span>
+      </button>
+    </div>
+  </form>
+</div>
